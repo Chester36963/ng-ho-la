@@ -1,0 +1,4326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSE Core Maths — Mensuration Question Bank</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+  <style>
+    :root {
+      --blue: #1a3a5c;
+      --lbl: #e8f0fb;
+      --grn: #1a5c2e;
+      --lgrn: #e8f5ec;
+      --solgrn: #0d4a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Times New Roman', serif;
+      background: #e9edf2;
+      font-size: 14.5px;
+    }
+
+    #sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 230px;
+      height: 100vh;
+      background: var(--blue);
+      color: #fff;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 12px 0;
+    }
+
+    #sidebar h2 {
+      text-align: center;
+      font-size: 11px;
+      padding: 8px 10px 12px;
+      border-bottom: 1px solid #355c8a;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .nav-sec {
+      padding: 6px 10px 2px;
+      font-size: 9.5px;
+      color: #9bb8d8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 4px 12px;
+      background: none;
+      border: none;
+      color: #cde;
+      cursor: pointer;
+      font-family: 'Times New Roman', serif;
+      font-size: 11.5px;
+      border-left: 3px solid transparent;
+      transition: all .2s;
+    }
+
+    .nav-btn:hover {
+      background: #2a5080;
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: #2a5080;
+      border-left-color: #ffd700;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    #main {
+      margin-left: 230px;
+      padding: 28px 36px;
+      min-height: 100vh;
+    }
+
+    .page {
+      display: none;
+      max-width: 860px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      padding: 26px 30px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .q-num {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--blue);
+    }
+
+    .q-marks {
+      font-size: 13px;
+      color: #555;
+      font-style: italic;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      background: var(--lbl);
+      color: var(--blue);
+      border: 1px solid #aac4e0;
+      border-radius: 12px;
+      padding: 2px 8px;
+      margin-left: 6px;
+      font-style: normal;
+    }
+
+    .tag-new {
+      background: var(--lgrn);
+      color: var(--grn);
+      border-color: #88c8a0;
+    }
+
+    .tag-mcq {
+      background: #fff3cd;
+      color: #856404;
+      border-color: #ffc107;
+    }
+
+    .q-text {
+      line-height: 1.9;
+    }
+
+    .q-text p {
+      margin-bottom: 8px;
+    }
+
+    .part {
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+
+    .part-label {
+      font-weight: bold;
+    }
+
+    .sub-part {
+      margin-left: 26px;
+      margin-top: 4px;
+    }
+
+    .fig-note {
+      background: #f0f4ff;
+      border-left: 3px solid #6688cc;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #334;
+      line-height: 1.7;
+    }
+
+    .ws-label {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      margin-top: 20px;
+    }
+
+    .ws-area {
+      width: 100%;
+      border: 1px dashed #bbb;
+      border-radius: 4px;
+      background: repeating-linear-gradient(to bottom, #fafafa 0px, #fafafa 29px, #ddd 29px, #ddd 30px);
+      padding-left: 10px;
+    }
+
+    .ws-sm {
+      height: 420px;
+    }
+
+    .ws-md {
+      height: 540px;
+    }
+
+    .ws-lg {
+      height: 660px;
+    }
+
+    .ws-xl {
+      height: 780px;
+    }
+
+    .view-sol-btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--grn);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 10px 28px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Times New Roman', serif;
+      transition: background .2s;
+    }
+
+    .view-sol-btn:hover {
+      background: #267040;
+    }
+
+    .sol-card {
+      background: #fff;
+      border: 1px solid #5a8a6a;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .sol-card-header {
+      background: var(--solgrn);
+      color: #fff;
+      padding: 13px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sol-card-title {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .sol-card-marks {
+      font-size: 13px;
+      font-style: italic;
+      opacity: .85;
+    }
+
+    .sol-inner {
+      padding: 18px 26px 8px;
+    }
+
+    .sol-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .sol-table td {
+      padding: 6px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid #e0e8f0;
+      line-height: 1.8;
+    }
+
+    .sol-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-sol {
+      width: 73%;
+    }
+
+    .col-mk {
+      width: 8%;
+      text-align: center;
+      color: var(--blue);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .col-rem {
+      width: 19%;
+      color: #555;
+      font-style: italic;
+      font-size: 12px;
+    }
+
+    .sol-table thead td {
+      background: #d5ead8;
+      font-weight: bold;
+      color: var(--solgrn);
+    }
+
+    .ans-row td {
+      background: #fffde7;
+    }
+
+    .ans-row td:first-child {
+      border-left: 3px solid #e0c84a;
+    }
+
+    .mark-total {
+      background: var(--lgrn);
+      padding: 7px 12px;
+      font-weight: bold;
+      color: var(--grn);
+      text-align: right;
+      font-size: 13px;
+      border-top: 2px solid #88c8a0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 14px 0 8px;
+      background: #3a5570;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'Times New Roman', serif;
+      transition: background .2s;
+    }
+
+    .back-btn:hover {
+      background: #1a3a5c;
+    }
+
+    /* ── PRINT STYLES ─────────────────────────────────────────── */
+    @media print {
+
+      /* Fix missing answer content in highlighted rows */
+      * {
+        color: black !important;
+      }
+
+      input,
+      input[type="text"] {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+        border: none;
+        border-bottom: 1px solid black;
+      }
+
+      .ans,
+      .answer,
+      .sol-value,
+      [class*="ans"],
+      span[style*="color:white"],
+      span[style*="color: white"],
+      span[style*="visibility:hidden"] {
+        display: inline !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: black !important;
+      }
+
+      table.st tr.ar>td {
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: #fff9c4 !important;
+      }
+
+      table.st tr.ar * {
+        color: black !important;
+      }
+
+      body {
+        background: #fff !important;
+        font-size: 12px;
+      }
+
+      #sidebar {
+        display: none !important;
+      }
+
+      #main {
+        margin-left: 0 !important;
+        padding: 10px 18px !important;
+      }
+
+      /* Show every page when printing */
+      .page {
+        display: block !important;
+        max-width: 100% !important;
+      }
+
+      /* Force a page break before each question/solution card */
+      .page {
+        page-break-before: always;
+        break-before: always;
+      }
+
+      .page:first-of-type {
+        page-break-before: auto;
+        break-before: auto;
+      }
+
+      /* Keep cards together */
+      .q-card,
+      .sol-card {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      /* Shrink working-space lines to save paper */
+      .ws-sm {
+        height: 420px !important;
+      }
+
+      .ws-md {
+        height: 540px !important;
+      }
+
+      .ws-lg {
+        height: 660px !important;
+      }
+
+      .ws-xl {
+        height: 780px !important;
+      }
+
+      /* Hide interactive buttons */
+      .view-sol-btn {
+        display: none !important;
+      }
+
+      .back-btn {
+        display: none !important;
+      }
+
+      /* Hide nav buttons */
+      .nav-btn {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar">
+    <h2>DSE Mensuration<br>Question Bank</h2>
+    <div class="nav-sec">Past Paper</div>
+    <button class="nav-btn active" onclick="show(0)">PP1 · 2020 Cone 3 Parts</button>
+    <button class="nav-btn" onclick="show(1)">PP2 · 2014 Frustum Vessel</button>
+    <button class="nav-btn" onclick="show(2)">PP3 · 2016 Inverted Cone</button>
+    <button class="nav-btn" onclick="show(3)">PP4 · 2018 Cyl+Cone Water</button>
+    <button class="nav-btn" onclick="show(4)">PP5 · 2025 Frustum X</button>
+    <button class="nav-btn" onclick="show(5)">PP6 · 2023 Cone Frustum</button>
+    <button class="nav-btn" onclick="show(6)">PP7 · 2026 Sphere→Cylinders</button>
+    <button class="nav-btn" onclick="show(7)">PP8 · 2013 Two Cylinders</button>
+    <button class="nav-btn" onclick="show(8)">PP9 · 2017 Prism→Pyramids</button>
+    <button class="nav-btn" onclick="show(9)">PP10 · 2019 Two Spheres</button>
+    <button class="nav-btn" onclick="show(10)">PP11 · 2021 Cyl+2Cones</button>
+    <button class="nav-btn" onclick="show(11)">PP12 · 2022 Spheres→Cones</button>
+    <button class="nav-btn" onclick="show(12)">PP13 · 2024 Square Pyramid</button>
+    <button class="nav-btn" onclick="show(13)">PP14 · 2009 Cone+Cylinder</button>
+    <div class="nav-sec">Extra Questions</div>
+    <button class="nav-btn" onclick="show(14)">EQ1 · Water Rise in Cone</button>
+    <button class="nav-btn" onclick="show(15)">EQ2 · Conical Cup Wet SA</button>
+    <button class="nav-btn" onclick="show(16)">EQ3 · Cone 3 Portions</button>
+    <button class="nav-btn" onclick="show(17)">EQ4 · Pyramid Vessel Inv.</button>
+    <button class="nav-btn" onclick="show(18)">EQ5 · Hemispheres MCQ</button>
+    <button class="nav-btn" onclick="show(19)">EQ6 · Sphere→3 Spheres MCQ</button>
+    <button class="nav-btn" onclick="show(20)">EQ7 · Sphere→2 Cones (Q0)</button>
+    <button class="nav-btn" onclick="show(21)">EQ8 · Cyl→2 Cones (Q1)</button>
+    <button class="nav-btn" onclick="show(22)">EQ9 · Cylinder+Sphere (Q2)</button>
+    <button class="nav-btn" onclick="show(23)">EQ10 · Cone 4 Parts (Q3)</button>
+    <button class="nav-btn" onclick="show(24)">EQ11 · 2 Similar Cones (Q5)</button>
+    <button class="nav-btn" onclick="show(25)">EQ12 · Cone Vessel (Q6)</button>
+    <button class="nav-btn" onclick="show(26)">EQ13 · Cone 3:2:1 (Q7)</button>
+    <button class="nav-btn" onclick="show(27)">EQ14 · Closed Cone (Q8)</button>
+    <button class="nav-btn" onclick="show(28)">EQ15 · BHJS Cone (Q9)</button>
+    <button class="nav-btn" onclick="show(29)">EQ16 · Pyramid (Q10)</button>
+    <button class="nav-btn" onclick="show(30)">EQ17 · YWGS Cone (Q11)</button>
+    <button class="nav-btn" onclick="show(31)">EQ18 · SPCC Cone</button>
+    <div class="nav-sec">Creative Questions</div>
+    <button class="nav-btn" onclick="show(32)">CQ1 · Sphere in Cone</button>
+    <button class="nav-btn" onclick="show(33)">CQ2 · Two Similar Cones</button>
+    <button class="nav-btn" onclick="show(34)">CQ3 · Cone Equal-Height Parts</button>
+    <button class="nav-btn" onclick="show(35)">CQ4 · Cylinder + Sphere</button>
+    <button class="nav-btn" onclick="show(36)">CQ5 · Hemi+Cylinder Solid</button>
+    <button class="nav-btn" onclick="show(37)">CQ6 · Cylinder→Spheres</button>
+    <button class="nav-btn" onclick="show(38)">CQ7 · Cone→3 Cylinders</button>
+    <button class="nav-btn" onclick="show(39)">CQ8 · Similar Pyramids</button>
+    <button class="nav-btn" onclick="show(40)">CQ9 · Frustum Similarity</button>
+    <button class="nav-btn" onclick="show(41)">CQ10 · Sphere vs Cone TSA</button>
+    <button class="nav-btn" onclick="show(42)">CQ11 · Cyl→2 Similar Cones</button>
+    <button class="nav-btn" onclick="show(43)">CQ12 · Closed Cone Inv.</button>
+    <button class="nav-btn" onclick="show(44)">CQ13 · Similar Cylinders</button>
+    <button class="nav-btn" onclick="show(45)">CQ14 · Cone 4 Equal Vols</button>
+    <button class="nav-btn" onclick="show(46)">CQ15 · Hemi Vessel</button>
+    <button class="nav-btn" onclick="show(47)">CQ16 · Frustum Dims</button>
+    <button class="nav-btn" onclick="show(48)">CQ17 · Inscribed Cylinder</button>
+    <button class="nav-btn" onclick="show(49)">CQ18 · Cone→Sphere+Cone</button>
+    <button class="nav-btn" onclick="show(50)">CQ19 · Cone in Sphere</button>
+    <button class="nav-btn" onclick="show(51)">CQ20 · Pyramid Water Level</button>
+  </div>
+
+  <div id="main">
+
+    <!-- p0 PP1 -->
+    <div class="page active" id="p0">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP1 <span class="tag">HKDSE 2020 – I – 12</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>The height and the base radius of a solid right circular cone are \(36\text{ cm}\) and \(15\text{ cm}\)
+            respectively. The circular cone is divided into three parts by two planes which are parallel to its base.
+            The heights of the three parts are equal. Express, in terms of \(\pi\),</p>
+          <div class="part"><span class="part-label">(a)</span> the volume of the middle part of the circular cone;
+            <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> the curved surface area of the middle part of the
+            circular cone. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(52)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p1 PP2 -->
+    <div class="page" id="p1">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP2 <span class="tag">HKDSE 2014 – I – 14</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>The figure shows a vessel in the form of a frustum which is made by cutting off the lower part of an
+            inverted right circular cone of base radius \(72\text{ cm}\) and height \(96\text{ cm}\). The height of the
+            vessel is \(60\text{ cm}\). The vessel is placed on a horizontal table. Some water is now poured into the
+            vessel. John finds that the depth of water in the vessel is \(28\text{ cm}\).</p>
+          <div class="fig-note">📐 <strong>Figure:</strong> An inverted frustum (bowl shape). The larger circular
+            opening is at the top (radius \(72\text{ cm}\)); the smaller flat base is at the bottom. Total vessel height
+            \(= 60\text{ cm}\); water depth \(= 28\text{ cm}\) measured from the bottom.</div>
+          <div class="part"><span class="part-label">(a)</span> Find the area of the wet curved surface of the vessel in
+            terms of \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> John claims that the volume of water in the vessel is
+            greater than \(0.1\text{ m}^3\). Do you agree? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(53)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p2 PP3 -->
+    <div class="page" id="p2">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP3 <span class="tag">HKDSE 2016 – I – 11</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>An inverted right circular conical vessel contains some milk. The vessel is held vertically. The depth of
+            milk in the vessel is \(12\text{ cm}\). Peter then pours \(444\pi\text{ cm}^3\) of milk into the vessel
+            without overflowing. He now finds that the depth of milk in the vessel is \(16\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Express the final volume of milk in the vessel in terms
+            of \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Peter claims that the final area of the wet curved
+            surface of the vessel is at least \(800\text{ cm}^2\). Do you agree? Explain your answer. <em>(3 marks)</em>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(54)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p3 PP4 -->
+    <div class="page" id="p3">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP4 <span class="tag">HKDSE 2018 – I – 14</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cylindrical container of base radius \(8\text{ cm}\) and height \(64\text{ cm}\) and an
+            inverted right circular conical vessel of base radius \(20\text{ cm}\) and height \(60\text{ cm}\) are held
+            vertically. The container is fully filled with water. The water in the container is now poured into the
+            vessel.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of water in the vessel in terms of
+            \(\pi\). <em>(1 mark)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the depth of water in the vessel. <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> If a solid metal sphere of radius \(14\text{ cm}\) is
+            then put into the vessel and the sphere is totally immersed in the water, will the water overflow? Explain
+            your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(55)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p4 PP5 -->
+    <div class="page" id="p4">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP5 <span class="tag">HKDSE 2025 – I – 14</span></span><span
+            class="q-marks">9 marks</span></div>
+        <div class="q-text">
+          <p>The height and the base radius of a solid metal right circular cone are \(45\text{ cm}\) and \(24\text{
+            cm}\) respectively. The circular cone is divided into a circular cone and a frustum \(X\) by a plane
+            parallel to its base. It is given that the height of \(X\) is \(30\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Express the volume of \(X\) in terms of \(\pi\). <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Express the total surface area of \(X\) in terms of
+            \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> \(X\) is melted and recast into a solid cube. Does the
+            total surface area of the cube exceed the total surface area of \(X\)? Explain your answer. <em>(3
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(56)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p5 PP6 -->
+    <div class="page" id="p5">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP6 <span class="tag">HKDSE 2023 – I – 14</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>The base radius and the curved surface area of a solid metal right circular cone are \(14\text{ cm}\) and
+            \(700\pi\text{ cm}^2\) respectively.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the height of the circular cone. <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> The circular cone is divided into a right circular cone
+            \(X\) and a frustum \(Y\) by a plane which is parallel to its base. The curved surface area of \(Y\) is
+            \(15\) times the curved surface area of \(X\).
+            <div class="sub-part"><span class="part-label">(i)</span> Express the volume of \(Y\) in terms of \(\pi\).
+            </div>
+            <div class="sub-part"><span class="part-label">(ii)</span> If \(Y\) is melted and recast into \(2\)
+              identical solid spheres, find the diameter of each sphere. <em>(5 marks)</em></div>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(57)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p6 PP7 -->
+    <div class="page" id="p6">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP7 <span class="tag">HKDSE 2026 – I – 13</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>A solid metal sphere of radius \(10\text{ cm}\) is melted and recast into three similar solid right
+            circular cylinders \(X\), \(Y\) and \(Z\). Let \(r_1\text{ cm}\), \(r_2\text{ cm}\) and \(r_3\text{ cm}\) be
+            the base radii of \(X\), \(Y\) and \(Z\) respectively. It is given that \(r_1:r_2:r_3=2:3:5\).</p>
+          <div class="part"><span class="part-label">(a)</span> Express the volume of \(Y\) in terms of \(\pi\). <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> A craftsman finds that the height of \(Y\) is \(9\text{
+            cm}\).
+            <div class="sub-part"><span class="part-label">(i)</span> Find \(r_2\).</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> The craftsman claims that the total surface area
+              of \(Z\) is greater than the surface area of the sphere. Do you agree? Explain your answer. <em>(5
+                marks)</em></div>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(58)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p7 PP8 -->
+    <div class="page" id="p7">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP8 <span class="tag">HKDSE 2013 – I – 13</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>In a workshop, \(2\) identical solid metal right circular cylinders of base radius \(R\text{ cm}\) are
+            melted and recast into \(27\) smaller identical solid right circular cylinders of base radius \(r\text{
+            cm}\) and height \(10\text{ cm}\). It is given that the base area of a larger circular cylinder is \(9\)
+            times that of a smaller one.</p>
+          <div class="part"><span class="part-label">(a)</span> Find
+            <div class="sub-part"><span class="part-label">(i)</span> \(r:R\),</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> the height of a larger circular cylinder. <em>(4
+                marks)</em></div>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> A craftsman claims that a smaller circular cylinder and
+            a larger circular cylinder are similar. Do you agree? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(59)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p8 PP9 -->
+    <div class="page" id="p8">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP9 <span class="tag">HKDSE 2017 – I – 12</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>A solid metal right prism of base area \(84\text{ cm}^2\) and height \(20\text{ cm}\) is melted and recast
+            into two similar solid right pyramids. The bases of the two pyramids are squares. The ratio of the base area
+            of the smaller pyramid to the base area of the larger pyramid is \(4:9\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of the larger pyramid. <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> If the height of the larger pyramid is \(12\text{ cm}\),
+            find the total surface area of the smaller pyramid. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(60)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p9 PP10 -->
+    <div class="page" id="p9">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP10 <span class="tag">HKDSE 2019 – I – 9</span></span><span
+            class="q-marks">5 marks</span></div>
+        <div class="q-text">
+          <p>The sum of the volumes of two spheres is \(324\pi\text{ cm}^3\). The radius of the larger sphere is equal
+            to the diameter of the smaller sphere. Express, in terms of \(\pi\),</p>
+          <div class="part"><span class="part-label">(a)</span> the volume of the larger sphere; <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> the sum of the surface areas of the two spheres. <em>(2
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-sm"></div>
+        <button class="view-sol-btn" onclick="show(61)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p10 PP11 -->
+    <div class="page" id="p10">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP11 <span class="tag">HKDSE 2021 – I – 14</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>The base radius of the solid right circular cylinder \(X\) and the base radius of the solid right circular
+            cone \(Y\) are equal. The heights of \(X\) and \(Y\) are \(20\text{ cm}\) and \(24\text{ cm}\) respectively.
+            The volume of the solid right circular cone \(Z\) is equal to the sum of the volume of \(X\) and the volume
+            of \(Y\). The base radius of \(Z\) is equal to the base diameter of \(X\). A craftsman finds that the volume
+            of \(Y\) is \(800\pi\text{ cm}^3\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the base radius of \(Y\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Are \(Y\) and \(Z\) similar? Explain your answer. <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> The craftsman claims that the sum of the curved surface
+            area of \(X\) and the curved surface area of \(Y\) is greater than the curved surface area of \(Z\). Do you
+            agree? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(62)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p11 PP12 -->
+    <div class="page" id="p11">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP12 <span class="tag">HKDSE 2022 – I – 13</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>There are two solid metal spheres. The ratio of the surface area of the smaller sphere to the surface area
+            of the larger sphere is \(4:9\). The radius of the larger sphere is \(9\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Express, in terms of \(\pi\), the volume of the smaller
+            sphere. <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The two spheres are melted and recast into two solid
+            right circular cones \(A\) and \(B\). The height and the base radius of \(A\) are \(10\text{ cm}\) and
+            \(6\text{ cm}\) respectively. A student finds that the base radius of \(B\) is \(12\text{ cm}\). The student
+            claims that \(A\) and \(B\) are similar. Is the claim correct? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(63)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p12 PP13 -->
+    <div class="page" id="p12">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP13 <span class="tag">HKDSE 2024 – I – 13</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>The base of a solid right pyramid is a square of side \(64\text{ cm}\). The height of the pyramid is
+            \(24\text{ cm}\). The pyramid is divided into a frustum \(X\) and a pyramid \(Y\) by a plane which is
+            parallel to its base. It is given that the height of \(Y\) is \(18\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of \(X\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The base of another solid right pyramid is a square.
+            This pyramid is divided into a frustum \(Z\) and a pyramid by a plane which is parallel to its base. The
+            height and the total surface area of \(Z\) are \(3\text{ cm}\) and \(960\text{ cm}^2\) respectively. Are
+            \(X\) and \(Z\) similar? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(64)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p13 PP14 -->
+    <div class="page" id="p13">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">PP14 <span class="tag">HKCEE 2009 – I – 13</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>The height and the base radius of an inverted right circular conical container are \(18\text{ cm}\) and
+            \(12\text{ cm}\) respectively.</p>
+          <div class="part"><span class="part-label">(a)</span>
+            <div class="sub-part"><span class="part-label">(i)</span> Find the capacity of the circular conical
+              container in terms of \(\pi\).</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> Figure (1) shows a frustum made by cutting off
+              the lower part of the container. The height of the frustum is \(6\text{ cm}\). Find the volume of the
+              frustum in terms of \(\pi\). <em>(3 marks)</em></div>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Figure (2) shows a vessel held vertically. The upper
+            part is the frustum from Figure (1); the lower part is a right circular cylinder of height \(10\text{ cm}\).
+            Some water is poured in; the vessel now contains \(884\pi\text{ cm}^3\) of water.
+            <div class="sub-part"><span class="part-label">(i)</span> Find the depth of water in the vessel.</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> If a piece of metal of volume \(1000\text{
+              cm}^3\) is then put into the vessel and totally immersed, will the water overflow? Explain your answer.
+              <em>(5 marks)</em>
+            </div>
+          </div>
+          <div class="fig-note">📐 <strong>Figure (1):</strong> Inverted cone (apex at bottom, base radius 12 cm) with
+            the lower 12 cm portion cut off, leaving a frustum of height 6 cm. The small (lower) circle has radius 8
+            cm.<br>
+            📐 <strong>Figure (2):</strong> The frustum (upper part, wider opening at top with r = 12 cm) sits atop a
+            cylinder (r = 8 cm, h = 10 cm) sharing a common base.</div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-xl"></div>
+        <button class="view-sol-btn" onclick="show(65)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p14 EQ1 -->
+    <div class="page" id="p14">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ1 <span class="tag">Extra</span></span><span class="q-marks">4
+            marks</span></div>
+        <div class="q-text">
+          <p>In the figure, an inverted right circular cone is filled with water of depth \(12\text{ cm}\). The radius
+            of the water surface at this depth is \(6\text{ cm}\). If \(380\text{ cm}^3\) of water is added, find the
+            rise in water level in the cone. (Correct your answer to 1 decimal place.)</p>
+          <div class="fig-note">📐 <strong>Figure:</strong> An inverted right circular cone (apex at bottom, opening at
+            top). The current water surface is at depth 12 cm from the apex, with surface radius 6 cm.</div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(66)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p15 EQ2 -->
+    <div class="page" id="p15">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ2 <span class="tag">Extra</span></span><span class="q-marks">4
+            marks</span></div>
+        <div class="q-text">
+          <p>In the figure, a right conical cup (apex at bottom, opening at top) has water filled to a depth of
+            \(12\text{ cm}\). The water surface at this depth has radius \(4\text{ cm}\). Some water is then added, and
+            the new water surface has radius \(5\text{ cm}\). Find the increase in the area of the wet curved surface of
+            the vessel.</p>
+          <div class="fig-note">📐 <strong>Figure:</strong> Left: upright conical cup with apex down, water depth 12 cm,
+            surface radius 4 cm. Right: after adding water, new surface radius = 5 cm at depth 15 cm from apex.</div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-sm"></div>
+        <button class="view-sol-btn" onclick="show(67)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p16 EQ3 -->
+    <div class="page" id="p16">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ3 <span class="tag">Extra</span></span><span class="q-marks">3
+            marks</span></div>
+        <div class="q-text">
+          <p>In the figure, a right circular cone is divided into 3 portions \(A\), \(B\) and \(C\) (from top to bottom)
+            by two planes parallel to the base. \(A\) is the small cone at the top. The heights of portions \(A\), \(B\)
+            and \(C\) are \(x\text{ cm}\), \(2\text{ cm}\) and \(3\text{ cm}\) respectively. The ratio of the curved
+            surface areas of portions \(B\) and \(C\) is \(2:5\). Find the value of \(x\).</p>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(68)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p17 EQ4 -->
+    <div class="page" id="p17">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ4 <span class="tag">Extra</span></span><span class="q-marks">4
+            marks</span></div>
+        <div class="q-text">
+          <p>A right pyramid vessel of height \(h\) with a square base is filled with water. The depth of water is
+            \(\dfrac{2}{5}h\) (measured from the apex at the bottom). If the right pyramid vessel is inverted (apex now
+            at the top), the depth of water becomes \(h'\). Find \(h'\). (Express your answer in terms of \(h\).)</p>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(69)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p18 EQ5 -->
+    <div class="page" id="p18">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ5 <span class="tag">Extra</span><span
+              class="tag tag-mcq">MCQ</span></span><span class="q-marks">4 marks</span></div>
+        <div class="q-text">
+          <p>The sum of the total surface areas of two solid hemispheres is \(117\pi\text{ cm}^2\). The ratio of the
+            radius of the smaller hemisphere to the radius of the larger hemisphere is \(2:3\). Find the difference of
+            the volumes of the two hemispheres.</p>
+          <p style="margin-top:10px;margin-left:18px;">A. \(\;32\pi\sqrt{3}\text{ cm}^3\)&emsp; B.
+            \(\;36\pi\sqrt{3}\text{ cm}^3\)&emsp; C. \(\;38\pi\sqrt{3}\text{ cm}^3\)&emsp; D. \(\;44\pi\sqrt{3}\text{
+            cm}^3\)</p>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(70)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p19 EQ6 -->
+    <div class="page" id="p19">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ6 <span class="tag">Extra</span><span
+              class="tag tag-mcq">MCQ</span></span><span class="q-marks">3 marks</span></div>
+        <div class="q-text">
+          <p>The volume of a metallic sphere is \(268\text{ cm}^3\). It is melted and recast into three spheres whose
+            radii are in the ratio \(1:2:5\). Find the volume of the largest metallic sphere.</p>
+          <p style="margin-top:10px;margin-left:18px;">A. \(\;2\text{ cm}^3\)&emsp; B. \(\;16\text{ cm}^3\)&emsp; C.
+            \(\;125\text{ cm}^3\)&emsp; D. \(\;250\text{ cm}^3\)</p>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-sm"></div>
+        <button class="view-sol-btn" onclick="show(71)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p20 EQ7 -->
+    <div class="page" id="p20">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ7 <span class="tag">Quiz 0</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>A solid metal sphere with surface area \(1764\pi\text{ cm}^2\) is melted and recast into two similar right
+            circular cones. For the larger cone, the ratio of the base radius to its height is \(7:4\). The ratio of the
+            total surface areas of the two cones (smaller : larger) is \(16:25\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of the metal sphere in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the curved surface area of the larger cone. <em>(5
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(72)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p21 EQ8 -->
+    <div class="page" id="p21">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ8 <span class="tag">Quiz 1</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>A solid metal right circular cylinder of base radius \(8\text{ cm}\) and height \(7\text{ cm}\) is melted
+            and recast into two similar solid right circular cones. The ratio of the height of the smaller circular cone
+            to the height of the larger circular cone is \(1:3\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of the larger circular cone in terms of
+            \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> If the base radius of the larger circular cone is
+            \(12\text{ cm}\), find the total surface area of the smaller circular cone in terms of \(\pi\). <em>(4
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(73)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p22 EQ9 -->
+    <div class="page" id="p22">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ9 <span class="tag">Quiz 2 / Quiz 4</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cylindrical container has base radius \(16\text{ cm}\) and height \(14\text{ cm}\). The
+            container is held vertically and some water is added into it. Then a solid metal sphere of surface area
+            \(144\pi\text{ cm}^2\) is put into the container. It is found that the metal sphere is totally immersed in
+            the water and the water surface just reaches the top of the container.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of the solid metal sphere in terms of
+            \(\pi\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the original depth of water in the container.
+            <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(c)</span> An inverted right circular conical vessel of curved
+            surface area \(720\pi\text{ cm}^2\) is formed by a paper sector of arc length \(48\pi\text{ cm}\). The
+            vessel is held vertically. The water in the cylindrical container in (b) is now poured into the vessel. Will
+            the water overflow? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(74)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p23 EQ10 -->
+    <div class="page" id="p23">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ10 <span class="tag">Quiz 3</span></span><span class="q-marks">6
+            marks</span></div>
+        <div class="q-text">
+          <p>The height and the slant height of a solid right circular cone are \(56\text{ cm}\) and \(70\text{ cm}\)
+            respectively.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the curved surface area of the circular cone in
+            terms of \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The circular cone is divided into four parts \(A\),
+            \(B\), \(C\) and \(D\) (from top to bottom) by three planes parallel to the base, each of equal height.
+            Someone claims that the difference of the curved surface areas between \(A\) and \(B\) is equal to that
+            between \(C\) and \(D\). Do you agree? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(75)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p24 EQ11 -->
+    <div class="page" id="p24">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ11 <span class="tag">Quiz 5</span></span><span class="q-marks">6
+            marks</span></div>
+        <div class="q-text">
+          <p>There are two similar solid right circular cones \(A\) and \(B\). The volume of cone \(A\) is \(96\pi\text{
+            cm}^3\) and the base radius of cone \(B\) is \(9\text{ cm}\). The ratio of the total surface area of cone
+            \(A\) to that of cone \(B\) is \(4:9\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of cone \(B\) in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Cones \(A\) and \(B\) are melted and recast into \(20\)
+            smaller identical solid right circular cones of height \(4\text{ cm}\). Is cone \(A\) similar to one of the
+            smaller cones? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(76)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p25 EQ12 -->
+    <div class="page" id="p25">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ12 <span class="tag">Quiz 6</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>An inverted right circular conical vessel contains some water. The vessel is held vertically. The initial
+            depth of water in the vessel is \(24\text{ cm}\). George then pours some water into the vessel without
+            overflowing until the depth of water reaches \(36\text{ cm}\). He finds that the area of the wet curved
+            surface of the vessel is increased by \(1200\pi\text{ cm}^2\).</p>
+          <div class="part"><span class="part-label">(a)</span> Express the final area of the wet curved surface of the
+            vessel in terms of \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> George claims that the final volume of water in the
+            vessel is less than \(60\,000\text{ cm}^3\). Do you agree? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(77)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p26 EQ13 -->
+    <div class="page" id="p26">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ13 <span class="tag">Quiz 7</span></span><span class="q-marks">6
+            marks</span></div>
+        <div class="q-text">
+          <p>The height and the base radius of a solid right circular cone are \(72\text{ cm}\) and \(30\text{ cm}\)
+            respectively. The circular cone is divided into three parts by two planes which are parallel to its base.
+            The ratio of the height of the lower part to the height of the middle part to the height of the upper part
+            is \(3:2:1\). Express, in terms of \(\pi\),</p>
+          <div class="part"><span class="part-label">(a)</span> the volume of the middle part of the circular cone;
+            <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> the curved surface area of the middle part of the
+            circular cone. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(78)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p27 EQ14 -->
+    <div class="page" id="p27">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ14 <span class="tag">Quiz 8</span></span><span class="q-marks">6
+            marks</span></div>
+        <div class="q-text">
+          <p>A closed inverted right circular conical vessel contains some water. The base radius and the height of the
+            cone are \(18\text{ cm}\) and \(24\text{ cm}\) respectively. When the vessel is held vertically with apex
+            pointing downward, the depth of water in the vessel is \(12\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span>
+            <div class="sub-part"><span class="part-label">(i)</span> Find the radius of the water surface.</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> Find the area of the wet curved surface of the
+              vessel in terms of \(\pi\). <em>(3 marks)</em></div>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> The vessel is turned upside down (base at bottom, apex
+            at top). Find the new depth of water. (Correct your answer to 1 decimal place.) <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(79)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p28 EQ15 -->
+    <div class="page" id="p28">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ15 <span class="tag">BHJS 23–24</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>A large right circular cone \(X\) is divided into a right circular cone \(Y\) of height \(6\text{ cm}\) and
+            a frustum \(Z\) of height \(3\text{ cm}\) by a plane which is parallel to its base. The volume of the
+            frustum \(Z\) is \(114\pi\text{ cm}^3\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of \(X\) in terms of \(\pi\). <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Is the total surface area of \(X\) smaller than
+            \(0.04\text{ m}^2\)? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(80)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p29 EQ16 -->
+    <div class="page" id="p29">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ16 <span class="tag">Quiz 10</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>The base of a solid right pyramid is a square of side \(72\text{ cm}\). The height of the pyramid is
+            \(48\text{ cm}\). The pyramid is divided into a frustum \(X\) and a pyramid \(Y\) by a plane which is
+            parallel to its base. It is given that the height of \(Y\) is \(40\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of \(X\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The base of another solid right pyramid is a square.
+            This pyramid is divided into a frustum \(Z\) and a pyramid by a plane which is parallel to its base. The
+            height and the total surface area of \(Z\) are \(4\text{ cm}\) and \(3000\text{ cm}^2\) respectively. Are
+            \(X\) and \(Z\) similar? Explain your answer. <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(81)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p30 EQ17 -->
+    <div class="page" id="p30">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ17 <span class="tag">YWGS 20–21</span></span><span class="q-marks">8
+            marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone is divided into two parts by a plane which is parallel to its base. The upper part is
+            a small circular cone and the lower part is a frustum of height \(3\text{ cm}\). The height of the original
+            right circular cone is \(12\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the ratio of the volume of the small circular cone
+            to that of the original circular cone. <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The base radius of the small circular cone is \(18\text{
+            cm}\).
+            <div class="sub-part"><span class="part-label">(i)</span> Find the volume of the frustum in terms of
+              \(\pi\).</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> A hemisphere and the original right circular cone
+              with the same base radius are attached together to form a round-bottom container (hemisphere at bottom,
+              cone on top). If \(10000\pi\text{ cm}^3\) of water is poured into the empty container, find the depth of
+              the water in the container. <em>(6 marks)</em></div>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-xl"></div>
+        <button class="view-sol-btn" onclick="show(82)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p31 EQ18 -->
+    <div class="page" id="p31">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">EQ18 <span class="tag">SPCC 23–24</span></span><span class="q-marks">7
+            marks</span></div>
+        <div class="q-text">
+          <p>The base radius of a right circular cone \(X\) is \(24\text{ cm}\). \(X\) is divided into three parts by
+            two planes which are parallel to its base. The ratio of the heights of the upper part (a right circular
+            cone), the middle part (a frustum), and the lower part (a frustum) is \(1:2:3\). It is given that the volume
+            of the middle part of the circular cone is \(2080\pi\text{ cm}^3\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the height of \(X\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The middle part of \(X\) is melted and recast into a
+            right circular cylinder \(Y\) of height equal to that of \(X\). The upper and lower parts of \(X\) are
+            melted together and recast into another right circular cylinder \(Z\).
+            <div class="sub-part"><span class="part-label">(i)</span> Find the curved surface area of \(Y\).</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> If \(Y\) and \(Z\) are similar, find the curved
+              surface area of \(Z\). <em>(4 marks)</em></div>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(83)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p32 CQ1 -->
+    <div class="page" id="p32">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ1 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone has base radius \(5\text{ cm}\) and height \(12\text{ cm}\). A solid sphere is
+            inscribed in the cone, touching both the base and the curved lateral surface.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the radius of the inscribed sphere. <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Express the volume of the inscribed sphere in terms of
+            \(\pi\). <em>(1 mark)</em></div>
+          <div class="part"><span class="part-label">(c)</span> A craftsman claims that the volume of the inscribed
+            sphere exceeds half the volume of the cone. Do you agree? Explain your answer. <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(84)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p33 CQ2 -->
+    <div class="page" id="p33">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ2 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>Two similar solid right circular cones \(A\) and \(B\) have a length ratio \(A:B = 1:2\). The total surface
+            area of \(B\) is \(576\pi\text{ cm}^2\) and the slant height of \(B\) is \(20\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the total surface area of \(A\). <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the base radius and the height of \(B\). <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Find the volume of \(A\) in terms of \(\pi\). <em>(2
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(85)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p34 CQ3 -->
+    <div class="page" id="p34">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ3 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone of height \(24\text{ cm}\) and base radius \(12\text{ cm}\) is divided into three
+            parts \(A\), \(B\) and \(C\) (from top to bottom) by two planes parallel to the base, each part having equal
+            height of \(8\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Show that \(V_A:V_B:V_C = 1:7:19\). <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Express the volume of part \(B\) in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(c)</span> Determine whether \(V_B > \dfrac{1}{3}(V_A + V_C)\).
+            Explain your answer. <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(86)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p35 CQ4 -->
+    <div class="page" id="p35">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ4 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cylindrical container has base radius \(10\text{ cm}\) and height \(20\text{ cm}\). It
+            contains water to a depth of \(12\text{ cm}\). \(9\) solid metal spheres, each of radius \(4\text{ cm}\),
+            are then fully submerged in the water.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the rise in water level due to the \(9\) spheres.
+            <em>(2
+              marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Does the water overflow? Explain your answer. <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> The \(9\) spheres are removed and replaced by \(9\)
+            solid right circular cones, each having the same volume as one sphere, with base radius \(4\text{ cm}\).
+            Find the height of each cone. <em>(2
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(87)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p36 CQ5 -->
+    <div class="page" id="p36">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ5 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>A solid consists of a right circular cylinder and a hemisphere sharing the same circular base of radius
+            \(3\text{ cm}\). The hemisphere is on top of the cylinder. The total height of the solid is \(8\text{ cm}\).
+          </p>
+          <div class="part"><span class="part-label">(a)</span> Find the total volume of the solid in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> This solid is melted and recast into a solid right
+            circular cone of base radius \(3\text{ cm}\). Find the height of the cone. <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Find the total surface area of the composite solid in
+            terms of \(\pi\). <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(88)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p37 CQ6 -->
+    <div class="page" id="p37">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ6 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>A solid right circular cylinder of base radius \(6\text{ cm}\) and height \(32\text{ cm}\) is melted and
+            recast into identical solid spheres of radius \(3\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the number of spheres formed. <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> All the spheres are then melted and recast into a solid
+            right circular cylinder of height \(8\text{ cm}\). Find the base radius of this new cylinder. <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Are the original cylinder and the new cylinder similar?
+            Explain your answer. <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(89)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p38 CQ7 -->
+    <div class="page" id="p38">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ7 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A solid metal right circular cone of base radius \(9\text{ cm}\) and height \(4\text{ cm}\) is melted and
+            recast into three similar solid right circular cylinders \(X\), \(Y\) and \(Z\). The base radii of \(X\),
+            \(Y\), \(Z\) are in the ratio \(1:2:3\), and for each cylinder the ratio of base radius to height is
+            \(1:3\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of \(Y\) in terms of \(\pi\). <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the base radius of \(Y\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Find the total surface area of \(Z\) in terms of
+            \(\pi\). <em>(3 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(90)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p39 CQ8 -->
+    <div class="page" id="p39">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ8 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>Two similar solid right pyramids \(P_1\) and \(P_2\) have square bases of sides \(10\text{ cm}\) and
+            \(15\text{ cm}\) respectively. The height of \(P_1\) is \(12\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the height of \(P_2\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the ratio \(V_{P_1}:V_{P_2}\). <em>(1 mark)</em>
+          </div>
+          <div class="part"><span class="part-label">(c)</span> Find the total surface area of \(P_2\). <em>(3
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(91)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p40 CQ9 -->
+    <div class="page" id="p40">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ9 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone \(C_1\) has base radius \(20\text{ cm}\) and height \(15\text{ cm}\). A plane
+            parallel to the base cuts \(C_1\) at \(6\text{ cm}\) above the base, creating a frustum \(F_1\) (lower part)
+            and a smaller cone \(C_2\) (upper part).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the base radius of \(C_2\). <em>(1 mark)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the volume of \(F_1\) in terms of \(\pi\). <em>(2
+              marks)</em></div>
+          <p style="margin-top:10px;">Another cone \(C_3\) has base radius \(8\text{ cm}\) and height \(6\text{ cm}\). A
+            frustum \(F_2\) is cut from \(C_3\) at \(2.4\text{ cm}\) above the base.</p>
+          <div class="part"><span class="part-label">(c)</span> Are \(F_1\) and \(F_2\) similar? Explain your answer.
+            <em>(4 marks)</em>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(92)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p41 CQ10 -->
+    <div class="page" id="p41">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ10 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A solid sphere of radius \(r\) and a solid right circular cone with base radius \(r\) and height \(4r\) are
+            given.</p>
+          <div class="part"><span class="part-label">(a)</span> Verify that the sphere and the cone have equal volume.
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Show that the total surface area of the cone exceeds
+            that of the sphere. <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> For \(r = 3\text{ cm}\), find the total surface areas of
+            both solids in terms of \(\pi\) and confirm your result in (b). <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(93)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p42 CQ11 -->
+    <div class="page" id="p42">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ11 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A solid metal right circular cylinder of base radius \(3\text{ cm}\) and height \(12\text{ cm}\) is melted
+            and recast into two similar solid right circular cones. The ratio of base radius to height for each cone is
+            \(3:4\). The heights of the two cones are in the ratio \(1:2\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of the larger cone in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the base radius and height of each cone. <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Find the total surface area of the larger cone in terms
+            of \(\pi\). <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(94)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p43 CQ12 -->
+    <div class="page" id="p43">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ12 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">6 marks</span></div>
+        <div class="q-text">
+          <p>A closed right circular conical vessel has base radius \(9\text{ cm}\) and height \(12\text{ cm}\). When
+            held vertically with the apex pointing downward, the depth of water is \(6\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of water in the vessel in terms of
+            \(\pi\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The vessel is turned upside down (base at bottom, apex
+            at top). Find the new depth of water. (Correct your answer to 1 decimal place.) <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(95)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p44 CQ13 -->
+    <div class="page" id="p44">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ13 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cylinder \(C_1\) has base radius \(4\text{ cm}\) and height \(3\text{ cm}\). Another right
+            circular cylinder \(C_2\) has base radius \(6\text{ cm}\) and height \(9\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Are \(C_1\) and \(C_2\) similar? Explain your answer.
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the volume of each cylinder in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(c)</span> \(C_1\) and \(C_2\) are melted together and recast into
+            a solid right circular cone of base radius \(6\text{ cm}\). Find the height of the cone. <em>(3 marks)</em>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(96)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p45 CQ14 -->
+    <div class="page" id="p45">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ14 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone of height \(H\) and base radius \(R\) is divided into four parts of equal volume
+            \(A\), \(B\), \(C\), \(D\) (from top to bottom) by three planes parallel to the base.</p>
+          <div class="part"><span class="part-label">(a)</span> Show that the cutting plane separating parts \(A\) and
+            \(B\) is at height \(\dfrac{H}{\sqrt[3]{4}}\) from the apex. <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> For a cone with \(H = 24\text{ cm}\) and \(R = 6\text{
+            cm}\):
+            <div class="sub-part"><span class="part-label">(i)</span> Express the volume of part \(B\) in terms of
+              \(\pi\).</div>
+            <div class="sub-part"><span class="part-label">(ii)</span> A craftsman claims the volume of part \(D\) is
+              more than \(4\) times the volume of part \(A\). Do you agree? Explain your answer. <em>(4 marks)</em>
+            </div>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(97)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p46 CQ15 -->
+    <div class="page" id="p46">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ15 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A solid hemisphere of radius \(6\text{ cm}\) is placed with its flat face on a horizontal surface. A right
+            circular cylindrical container of base radius \(6\text{ cm}\) and height \(10\text{ cm}\) surrounds it and
+            water is poured to fill the space between them.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of water needed to fill the container
+            (excluding the space occupied by the hemisphere) in terms of \(\pi\). <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> The water is then poured into an inverted right circular
+            conical vessel of base radius \(12\text{ cm}\) and height \(30\text{ cm}\). Find the depth of water in the
+            vessel. (Correct your answer to 1 decimal place.) <em>(4 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(98)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p47 CQ16 -->
+    <div class="page" id="p47">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ16 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone has base radius \(15\text{ cm}\) and height \(20\text{ cm}\). The cone is divided
+            into a frustum \(F\) (lower part) and a small cone \(S\) (upper part) by a plane parallel to the base at
+            \(8\text{ cm}\) above the base.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of \(F\) in terms of \(\pi\). <em>(3
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> Find the curved surface area of \(F\) in terms of
+            \(\pi\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Another frustum \(G\) is formed from a cone of base
+            radius \(6\text{ cm}\) and height \(8\text{ cm}\) by cutting at \(3.2\text{ cm}\) above its base. Are \(F\)
+            and \(G\) similar? Explain your answer. <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-md"></div>
+        <button class="view-sol-btn" onclick="show(99)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p48 CQ17 -->
+    <div class="page" id="p48">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ17 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cylinder is inscribed in a right circular cone of base radius \(R\) and height \(H\), such
+            that the base of the cylinder coincides with the base of the cone and the top circular edge of the cylinder
+            touches the lateral surface of the cone. The cylinder has base radius \(r\).</p>
+          <div class="part"><span class="part-label">(a)</span> Show that the height of the cylinder is
+            \(H\left(1-\dfrac{r}{R}\right)\). <em>(2 marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> For \(R = 6\text{ cm}\) and \(H = 8\text{ cm}\), find
+            the value of \(r\) that maximises the volume of the inscribed cylinder. <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> Hence find the maximum volume of the inscribed cylinder
+            in terms of \(\pi\). <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(100)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p49 CQ18 -->
+    <div class="page" id="p49">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ18 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A solid metal right circular cone has base radius \(12\text{ cm}\) and height \(16\text{ cm}\). It is
+            melted and recast into a sphere \(P\) and a smaller cone \(Q\). Cone \(Q\) is similar to the original cone,
+            where the ratio of corresponding lengths of \(Q\) to the original cone is \(1 : 2\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of cone \(Q\) in terms of \(\pi\).
+            <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the radius of sphere \(P\). <em>(3 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(c)</span> A craftsman claims that the surface area of sphere \(P\)
+            is greater than \(3\) times the total surface area of cone \(Q\). Do you agree? Explain your answer. <em>(2
+              marks)</em>
+          </div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(101)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p50 CQ19 -->
+    <div class="page" id="p50">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ19 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">7 marks</span></div>
+        <div class="q-text">
+          <p>A right circular cone is placed upright (apex at top) inside a sphere of radius \(13\text{ cm}\) such that
+            the apex and every point of the base circle of the cone all lie on the sphere. The height of the cone is
+            \(18\text{ cm}\).</p>
+          <div class="part"><span class="part-label">(a)</span> Find the base radius of the cone. <em>(2 marks)</em>
+          </div>
+          <div class="part"><span class="part-label">(b)</span> Find the volume of the cone in terms of \(\pi\). <em>(1
+              mark)</em></div>
+          <div class="part"><span class="part-label">(c)</span> The cone is removed from the sphere and melted into
+            identical small spheres of radius \(1\text{ cm}\). Find the number of small spheres formed. <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(d)</span> A craftsman claims that the curved surface area of the
+            cone is greater than \(\dfrac{1}{3}\) of the surface area of the original sphere. Do you agree? Explain your
+            answer. <em>(2 marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(102)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- p51 CQ20 -->
+    <div class="page" id="p51">
+      <div class="q-card">
+        <div class="q-header"><span class="q-num">CQ20 <span class="tag tag-new">Creative</span></span><span
+            class="q-marks">8 marks</span></div>
+        <div class="q-text">
+          <p>An inverted right pyramid vessel with a square base of side \(24\text{ cm}\) and height \(18\text{ cm}\) is
+            held vertically (apex at the bottom). Water is filled to a depth of \(9\text{ cm}\) from the apex.</p>
+          <div class="part"><span class="part-label">(a)</span> Find the volume of water in the vessel. <em>(2
+              marks)</em></div>
+          <div class="part"><span class="part-label">(b)</span> A solid metal cube of side \(6\text{ cm}\) is dropped
+            into the vessel and completely submerged. Find the new depth of water. (Correct your answer to 1 decimal
+            place.) <em>(3 marks)</em></div>
+          <div class="part"><span class="part-label">(c)</span> The water (without the cube) is then poured into two
+            similar right circular cylindrical containers \(C_1\) and \(C_2\). The base radii of \(C_1\) and \(C_2\) are
+            in the ratio \(1:2\). The height of \(C_1\) is \(4\text{ cm}\). Find the height of \(C_2\). <em>(3
+              marks)</em></div>
+        </div>
+        <div class="ws-label">Working Space</div>
+        <div class="ws-area ws-lg"></div>
+        <button class="view-sol-btn" onclick="show(103)">View Solution →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ SOLUTION PAGES 52–103 ═══════════ -->
+
+    <!-- sol52 PP1 -->
+    <div class="page" id="p52">
+      <button class="back-btn" onclick="show(0)">← Back to PP1</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP1 Solution — HKDSE 2020–I–12</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Each part has height \(36\div3=12\) cm. By similar triangles from the apex:<br>
+                At \(12\) cm from apex: \(r_1=15\times\dfrac{12}{36}=5\) cm.<br>
+                At \(24\) cm from apex: \(r_2=15\times\dfrac{24}{36}=10\) cm.<br>
+                \(V(\text{apex to }h=12)=\tfrac{1}{3}\pi(5^2)(12)=100\pi\)<br>
+                \(V(\text{apex to }h=24)=\tfrac{1}{3}\pi(10^2)(24)=800\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Volume of middle part \(=800\pi-100\pi=\boldsymbol{700\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant of full cone: \(l=\sqrt{15^2+36^2}=\sqrt{1521}=39\) cm.<br>
+                Slant to \(h=12\): \(l_1=39\times\dfrac{12}{36}=13\) cm. &ensp; Slant to \(h=24\):
+                \(l_2=39\times\dfrac{24}{36}=26\) cm.<br>
+                CSA of middle \(=\pi(10)(26)-\pi(5)(13)=260\pi-65\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{195\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(0)">← Back to PP1</button>
+    </div>
+
+    <!-- sol53 PP2 -->
+    <div class="page" id="p53">
+      <button class="back-btn" onclick="show(1)">← Back to PP2</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP2 Solution — HKDSE 2014–I–14</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>The vessel occupies the frustum from height \(96-60=36\) cm to \(96\) cm from the apex of the original
+                inverted cone.<br>
+                Bottom of vessel (h=36 from apex): \(r_b=72\times\dfrac{36}{96}=27\) cm.<br>
+                Water depth 28 cm from vessel bottom → at \(36+28=64\) cm from apex.<br>
+                Water surface radius: \(r_w=72\times\dfrac{64}{96}=48\) cm.<br>
+                Slant of full cone: \(l=\sqrt{72^2+96^2}=\sqrt{14400}=120\) cm.<br>
+                Slant to \(h=64\): \(l_w=120\times\dfrac{64}{96}=80\) cm.&ensp; Slant to \(h=36\):
+                \(l_b=120\times\dfrac{36}{96}=45\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Wet CSA \(=\pi(48)(80)-\pi(27)(45)=3840\pi-1215\pi=\boldsymbol{2625\pi}\textbf{
+                cm}^2\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Volume of water (frustum \(R=48,\,r=27,\,h=28\)):<br>
+                \(V=\dfrac{\pi}{3}(28)\!\left(48^2+48\times27+27^2\right)=\dfrac{28\pi}{3}(2304+1296+729)=\dfrac{28\pi\times4329}{3}=40404\pi\)<br>
+                \(40404\pi\approx 126{,}935\text{ cm}^3=0.126935\text{ m}^3>0.1\text{ m}^3\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>John's claim is <strong>correct</strong>. The volume exceeds \(0.1\text{ m}^3\).</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(1)">← Back to PP2</button>
+    </div>
+
+    <!-- sol54 PP3 -->
+    <div class="page" id="p54">
+      <button class="back-btn" onclick="show(2)">← Back to PP3</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP3 Solution — HKDSE 2016–I–11</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Let \(r=kh\). Volume at depth \(h\): \(V=\tfrac{1}{3}\pi k^2h^3\).<br>
+                \(\tfrac{1}{3}\pi k^2(16^3)-\tfrac{1}{3}\pi k^2(12^3)=444\pi\)<br>
+                \(\tfrac{\pi k^2}{3}(4096-1728)=444\pi \;\Rightarrow\; \tfrac{2368k^2}{3}=444 \;\Rightarrow\;
+                k^2=\dfrac{9}{16} \;\Rightarrow\; k=\dfrac{3}{4}\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Final volume
+                \(=\tfrac{1}{3}\pi\!\left(\tfrac{3}{4}\right)^2\!(16)^3=\tfrac{\pi}{3}\cdot\tfrac{9}{16}\cdot4096=\boldsymbol{768\pi}\textbf{
+                cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> At depth 16: \(r_w=16\times\tfrac{3}{4}=12\) cm. Slant: \(l=\sqrt{12^2+16^2}=20\)
+                cm.<br>
+                Wet CSA \(=\pi(12)(20)=240\pi\approx753.98\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(753.98<800\), the wet CSA is less than \(800\text{ cm}^2\). Peter's claim is <strong>
+                  incorrect</strong>.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(2)">← Back to PP3</button>
+    </div>
+
+    <!-- sol55 PP4 -->
+    <div class="page" id="p55">
+      <button class="back-btn" onclick="show(3)">← Back to PP4</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP4 Solution — HKDSE 2018–I–14</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{water}}=\pi(8)^2(64)=\boldsymbol{4096\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Cone ratio: \(r/h=20/60=1/3\), so \(r=h/3\).<br>
+                \(\tfrac{1}{3}\pi\!\left(\tfrac{h}{3}\right)^{\!2}\!h=4096\pi \;\Rightarrow\; \dfrac{h^3}{27}=12288
+                \;\Rightarrow\; h^3=331776\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(h=\sqrt[3]{331776}=48\text{ cm}\) &ensp; <strong>Depth = 48 cm</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(V_{\text{sphere}}=\tfrac{4}{3}\pi(14)^3=\tfrac{10976\pi}{3}\).<br>
+                New total \(=4096\pi+\tfrac{10976\pi}{3}=\dfrac{23264\pi}{3}\).<br>
+                Max cone volume \(=\tfrac{1}{3}\pi(20)^2(60)=8000\pi=\dfrac{24000\pi}{3}\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(\dfrac{23264\pi}{3}<\dfrac{24000\pi}{3}\), the water does <strong>not</strong> overflow.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(3)">← Back to PP4</button>
+    </div>
+
+    <!-- sol56 PP5 -->
+    <div class="page" id="p56">
+      <button class="back-btn" onclick="show(4)">← Back to PP5</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP5 Solution — HKDSE 2025–I–14</span><span
+            class="sol-card-marks">9 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> Top small cone: height \(=45-30=15\) cm, radius \(=24\times\tfrac{15}{45}=8\)
+                cm.<br>
+                \(V_{\text{full}}=\tfrac{1}{3}\pi(576)(45)=8640\pi\),&ensp;
+                \(V_{\text{small}}=\tfrac{1}{3}\pi(64)(15)=320\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_X=8640\pi-320\pi=\boldsymbol{8320\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant of full cone: \(l=\sqrt{24^2+45^2}=\sqrt{2601}=51\) cm.<br>
+                Slant of small cone: \(51\times\tfrac{15}{45}=17\) cm. &ensp; Slant of \(X\): \(51-17=34\) cm.<br>
+                TSA\(_X=\pi(24+8)(34)+\pi(24^2)+\pi(8^2)=1088\pi+576\pi+64\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{1728\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Let cube side \(=x\) cm. \(x^3=8320\pi \Rightarrow x\approx29.677\) cm.<br>
+                TSA of cube \(=6x^2\approx6(29.677)^2\approx5284\text{ cm}^2\).<br>
+                \(1728\pi\approx5428\text{ cm}^2>5284\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA of cube \(<\) TSA of \(X\). The cube does <strong>not</strong> exceed \(X\).</td>
+              <td>1A</td>
+              <td>f.t.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 9 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(4)">← Back to PP5</button>
+    </div>
+
+    <!-- sol57 PP6 -->
+    <div class="page" id="p57">
+      <button class="back-btn" onclick="show(5)">← Back to PP6</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP6 Solution — HKDSE 2023–I–14</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>CSA \(=\pi(14)l=700\pi \Rightarrow l=50\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(h=\sqrt{50^2-14^2}=\sqrt{2304}=\boldsymbol{48}\textbf{ cm}\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(\text{CSA}_Y=15\,\text{CSA}_X\) and
+                \(\text{CSA}_X+\text{CSA}_Y=700\pi\Rightarrow\text{CSA}_X=\dfrac{700\pi}{16}\).<br>
+                \(\text{CSA}_X=700\pi\!\left(\dfrac{h'}{48}\right)^{\!2}=\dfrac{700\pi}{16}\Rightarrow h'=12\) cm.<br>
+                \(r_X=14\times\tfrac{12}{48}=3.5\) cm.&ensp; \(V_{\text{full}}=\tfrac{1}{3}\pi(196)(48)=3136\pi\),&ensp;
+                \(V_X=\tfrac{1}{3}\pi(12.25)(12)=49\pi\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)(i)</strong> \(V_Y=3136\pi-49\pi=\boldsymbol{3087\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> Volume of each sphere: \(\tfrac{3087\pi}{2}=\tfrac{4}{3}\pi r^3 \Rightarrow
+                r^3=\dfrac{9261}{8} \Rightarrow r=10.5\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Diameter \(=\boldsymbol{21}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(5)">← Back to PP6</button>
+    </div>
+
+    <!-- sol58 PP7 -->
+    <div class="page" id="p58">
+      <button class="back-btn" onclick="show(6)">← Back to PP7</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP7 Solution — HKDSE 2026–I–13</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(V_{\text{sphere}}=\tfrac{4}{3}\pi(10)^3=\tfrac{4000\pi}{3}\). Similar cylinders: volume \(\propto
+                r^3\).<br>
+                Vol ratio \(X:Y:Z=8:27:125\); total parts \(=160\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_Y=\dfrac{27}{160}\times\dfrac{4000\pi}{3}=\boldsymbol{225\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)(i)</strong> \(\pi(r_2)^2(9)=225\pi \Rightarrow r_2^2=25 \Rightarrow
+                r_2=\boldsymbol{5}\textbf{ cm}\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> Scale \(Y:Z = 3:5\), so \(r_3=\tfrac{25}{3}\) cm, \(h_3=15\) cm.<br>
+                TSA\(_Z=2\pi\!\left(\tfrac{25}{3}\right)^{\!2}+2\pi\!\left(\tfrac{25}{3}\right)(15)=\tfrac{1250\pi}{9}+250\pi=\tfrac{3500\pi}{9}\approx1222\text{
+                cm}^2\).<br>
+                SA\(_{\text{sphere}}=4\pi(100)=400\pi\approx1257\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(\tfrac{3500\pi}{9}<400\pi\), TSA of \(Z<\) sphere SA. <strong>Disagree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(6)">← Back to PP7</button>
+    </div>
+
+    <!-- sol59 PP8 -->
+    <div class="page" id="p59">
+      <button class="back-btn" onclick="show(7)">← Back to PP8</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP8 Solution — HKDSE 2013–I–13</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr class="ans-row">
+              <td><strong>(a)(i)</strong> Base area ratio \(R^2:r^2=9:1 \Rightarrow R:r=3:1\), so
+                \(r:R=\boldsymbol{1:3}\).</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(a)(ii)</strong> Volume conservation: \(2\pi R^2H=27\pi r^2(10)\).<br>
+                \(2(9r^2)H=270r^2 \Rightarrow 18H=270\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(H=\boldsymbol{15}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Small: \(r:h_s=r:10\). Large: \(R:H=3r:15=r:5\). Since \(r:10\neq r:5\),</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>the two cylinders are <strong>not</strong> similar. <strong>Disagree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(7)">← Back to PP8</button>
+    </div>
+
+    <!-- sol60 PP9 -->
+    <div class="page" id="p60">
+      <button class="back-btn" onclick="show(8)">← Back to PP9</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP9 Solution — HKDSE 2017–I–12</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Total volume \(=84\times20=1680\text{ cm}^3\). Base area ratio \(4:9 \Rightarrow\) linear scale \(2:3
+                \Rightarrow\) vol ratio \(8:27\); total \(35\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{large}}=\dfrac{27}{35}\times1680=\boldsymbol{1296}\textbf{ cm}^3\)
+              </td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(\tfrac{1}{3}a^2(12)=1296 \Rightarrow a^2=324 \Rightarrow a=18\) cm.<br>
+                Apothem of base \(=9\) cm; slant height of face \(=\sqrt{9^2+12^2}=15\) cm.<br>
+                TSA\(_{\text{large}}=18^2+4\times\tfrac{1}{2}(18)(15)=324+540=864\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA\(_{\text{small}}=864\times\dfrac{4}{9}=\boldsymbol{384}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(8)">← Back to PP9</button>
+    </div>
+
+    <!-- sol61 PP10 -->
+    <div class="page" id="p61">
+      <button class="back-btn" onclick="show(9)">← Back to PP10</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP10 Solution — HKDSE 2019–I–9</span><span
+            class="sol-card-marks">5 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Let smaller radius \(=r\), larger radius \(=2r\).<br>
+                \(\tfrac{4}{3}\pi r^3+\tfrac{4}{3}\pi(2r)^3=324\pi \Rightarrow\tfrac{4}{3}\pi r^3(1+8)=324\pi
+                \Rightarrow 12r^3=324 \Rightarrow r^3=27 \Rightarrow r=3\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{large}}=\tfrac{4}{3}\pi(6)^3=\boldsymbol{288\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Sum of SA \(=4\pi(3)^2+4\pi(6)^2=36\pi+144\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{180\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 5 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(9)">← Back to PP10</button>
+    </div>
+
+    <!-- sol62 PP11 -->
+    <div class="page" id="p62">
+      <button class="back-btn" onclick="show(10)">← Back to PP11</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP11 Solution — HKDSE 2021–I–14</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(\tfrac{1}{3}\pi r^2(24)=800\pi \Rightarrow 8r^2=800 \Rightarrow r^2=100\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Base radius of \(Y=\boldsymbol{10}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_X=\pi(10)^2(20)=2000\pi\).&ensp; \(V_Z=2000\pi+800\pi=2800\pi\),
+                \(r_Z=20\).<br>
+                \(\tfrac{1}{3}\pi(400)h_Z=2800\pi \Rightarrow h_Z=21\) cm.<br>
+                \(Y\): \(r=10,h=24\). \(Z\): \(r=20,h=21\). Scale check: \(20/10=2\) but \(21/24\neq2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(Y\) and \(Z\) are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> CSA\(_X=2\pi(10)(20)=400\pi\).&ensp; \(l_Y=\sqrt{10^2+24^2}=26\),&ensp;
+                CSA\(_Y=\pi(10)(26)=260\pi\). Sum \(=660\pi\).<br>
+                \(l_Z=\sqrt{20^2+21^2}=\sqrt{841}=29\).&ensp; CSA\(_Z=\pi(20)(29)=580\pi\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(660\pi>580\pi\). Sum exceeds CSA of \(Z\). <strong>Agree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(10)">← Back to PP11</button>
+    </div>
+
+    <!-- sol63 PP12 -->
+    <div class="page" id="p63">
+      <button class="back-btn" onclick="show(11)">← Back to PP12</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP12 Solution — HKDSE 2022–I–13</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>SA ratio \(4:9 \Rightarrow\) radius ratio \(2:3 \Rightarrow r_{\text{small}}=9\times\tfrac{2}{3}=6\)
+                cm. Volume ratio \(8:27\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>\(V_{\text{small}}=\tfrac{4}{3}\pi(9)^3\times\dfrac{8}{27}=\tfrac{4}{3}\pi(729)\times\dfrac{8}{27}\)
+              </td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{288\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_A=\tfrac{1}{3}\pi(36)(10)=120\pi\).&ensp;
+                \(V_B=288\pi+\tfrac{4}{3}\pi(9^3)-120\pi=1140\pi\).<br>
+                Vol ratio \(B/A=1140/120=19/2\).&ensp; \((r_B/r_A)^3=(12/6)^3=8\neq19/2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Volume ratio \(\neq (r\text{-ratio})^3\). \(A\) and \(B\) are <strong>not</strong> similar. Claim is
+                <strong>incorrect</strong>.
+              </td>
+              <td>1A</td>
+              <td>f.t.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(11)">← Back to PP12</button>
+    </div>
+
+    <!-- sol64 PP13 -->
+    <div class="page" id="p64">
+      <button class="back-btn" onclick="show(12)">← Back to PP13</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP13 Solution — HKDSE 2024–I–13</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(Y\) (top pyramid): height \(18\), scale \(=18/24=3/4\), base side \(=64\times3/4=48\) cm.<br>
+                \(V_{\text{full}}=\tfrac{1}{3}(64^2)(24)=32768\text{ cm}^3\).&ensp;
+                \(V_Y=\tfrac{1}{3}(48^2)(18)=13824\text{ cm}^3\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_X=32768-13824=\boldsymbol{18944}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Apothem of full base \(=32\). Slant of full face: \(\sqrt{32^2+24^2}=40\) cm.<br>
+                Slant of \(Y\) face: \(\sqrt{24^2+18^2}=30\) cm. Slant of \(X\) face: \(40-30=10\) cm.<br>
+                TSA\(_X=64^2+48^2+4\times\tfrac{1}{2}(64+48)(10)=4096+2304+2240=8640\text{ cm}^2\).<br>
+                If \(X\sim Z\) with scale \(h_Z/h_X=3/6=1/2\): expected TSA\(_Z=8640\times\tfrac{1}{4}=2160\text{
+                cm}^2\neq960\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA of \(Z\) does not match. \(X\) and \(Z\) are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td>with justification</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(12)">← Back to PP13</button>
+    </div>
+
+    <!-- sol65 PP14 -->
+    <div class="page" id="p65">
+      <button class="back-btn" onclick="show(13)">← Back to PP14</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">PP14 Solution — HKCEE 2009–I–13</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr class="ans-row">
+              <td><strong>(a)(i)</strong> Capacity \(=\tfrac{1}{3}\pi(12)^2(18)=\boldsymbol{864\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(a)(ii)</strong> Frustum: top circle at \(h=18-6=12\) from apex, radius \(=12\times(12/18)=8\)
+                cm.<br>
+                \(V_{\text{frustum}}=864\pi-\tfrac{1}{3}\pi(8^2)(12)=864\pi-256\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{608\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(i)</strong> \(V_{\text{cyl}}=\pi(8^2)(10)=640\pi\). Since \(884\pi>640\pi\), water rises
+                into frustum.<br>
+                Volume in frustum: \(884\pi-640\pi=244\pi\).<br>
+                \(\tfrac{4}{27}(12+d)^3-256=244 \Rightarrow \tfrac{4}{27}(12+d)^3=500 \Rightarrow (12+d)^3=3375
+                \Rightarrow d=3\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Total depth \(=10+3=\boldsymbol{13}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> Total volume needed \(=884\pi+1000\approx2777+1000=3777\text{ cm}^3\).<br>
+                Vessel capacity \(=608\pi+640\pi=1248\pi\approx3921\text{ cm}^3\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(3777<3921\), the water does <strong>not</strong> overflow.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(13)">← Back to PP14</button>
+    </div>
+
+    <!-- sol66 EQ1 -->
+    <div class="page" id="p66">
+      <button class="back-btn" onclick="show(14)">← Back to EQ1</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ1 Solution — Water Rise in Cone</span><span
+            class="sol-card-marks">4 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(r/h=6/12=1/2\), so \(r=h/2\). Initial volume: \(\tfrac{1}{3}\pi(6^2)(12)=144\pi\text{ cm}^3\).<br>
+                New depth \(h_2\): \(\dfrac{\pi h_2^3}{12}=144\pi+380 \Rightarrow
+                h_2^3=1728+\dfrac{4560}{\pi}\approx3179.4\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>\(h_2\approx14.66\text{ cm}\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Rise \(\approx14.66-12\approx\boldsymbol{2.7}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td>1 d.p.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 4 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(14)">← Back to EQ1</button>
+    </div>
+
+    <!-- sol67 EQ2 -->
+    <div class="page" id="p67">
+      <button class="back-btn" onclick="show(15)">← Back to EQ2</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ2 Solution — Conical Cup Wet SA</span><span
+            class="sol-card-marks">4 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(r/h=4/12=1/3\). New depth: \(5/(1/3)=15\) cm.<br>
+                Old slant: \(l_1=\sqrt{4^2+12^2}=\sqrt{160}=4\sqrt{10}\).&ensp; New slant:
+                \(l_2=\sqrt{5^2+15^2}=5\sqrt{10}\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Old wet CSA \(=\pi(4)(4\sqrt{10})=16\pi\sqrt{10}\). &ensp; New wet CSA
+                \(=\pi(5)(5\sqrt{10})=25\pi\sqrt{10}\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Increase \(=25\pi\sqrt{10}-16\pi\sqrt{10}=\boldsymbol{9\pi\sqrt{10}}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 4 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(15)">← Back to EQ2</button>
+    </div>
+
+    <!-- sol68 EQ3 -->
+    <div class="page" id="p68">
+      <button class="back-btn" onclick="show(16)">← Back to EQ3</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ3 Solution — Cone 3 Portions</span><span
+            class="sol-card-marks">3 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>CSA of cone from apex to height \(h\) is \(\propto h^2\).<br>
+                CSA\(_B \propto (x+2)^2-x^2=4x+4\).&ensp; CSA\(_C \propto (x+5)^2-(x+2)^2=6x+21\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Ratio \(B:C=2:5\): \(5(4x+4)=2(6x+21) \Rightarrow 20x+20=12x+42 \Rightarrow 8x=22\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(x=\boldsymbol{2.75}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 3 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(16)">← Back to EQ3</button>
+    </div>
+
+    <!-- sol69 EQ4 -->
+    <div class="page" id="p69">
+      <button class="back-btn" onclick="show(17)">← Back to EQ4</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ4 Solution — Pyramid Vessel Inverted</span><span
+            class="sol-card-marks">4 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Water volume
+                \(=\!\left(\dfrac{2/5h}{h}\right)^{\!3}\!V_{\text{total}}=\dfrac{8}{125}V_{\text{total}}\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>After inversion, air forms pyramid of depth \(d\) at apex:<br>
+                \(\left(\dfrac{d}{h}\right)^3\!V_{\text{total}}=\dfrac{117}{125}V_{\text{total}} \Rightarrow
+                \dfrac{d}{h}=\dfrac{\sqrt[3]{117}}{5}\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(h'=h-d=h\!\left(1-\dfrac{\sqrt[3]{117}}{5}\right)\approx0.044h\)</td>
+              <td>1A</td>
+              <td>exact form</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 4 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(17)">← Back to EQ4</button>
+    </div>
+
+    <!-- sol70 EQ5 -->
+    <div class="page" id="p70">
+      <button class="back-btn" onclick="show(18)">← Back to EQ5</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ5 Solution — Hemispheres MCQ</span><span
+            class="sol-card-marks">4 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>TSA of hemisphere \(=3\pi r^2\). Let radii be \(2k\) and \(3k\).<br>
+                \(3\pi(2k)^2+3\pi(3k)^2=117\pi \Rightarrow 39k^2=117 \Rightarrow k^2=3 \Rightarrow k=\sqrt{3}\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>\(V_1=\tfrac{2}{3}\pi(2\sqrt{3})^3=16\pi\sqrt{3}\),&ensp;
+                \(V_2=\tfrac{2}{3}\pi(3\sqrt{3})^3=54\pi\sqrt{3}\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Difference \(=38\pi\sqrt{3}\text{ cm}^3\).&ensp; <strong>Answer: C</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 4 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(18)">← Back to EQ5</button>
+    </div>
+
+    <!-- sol71 EQ6 -->
+    <div class="page" id="p71">
+      <button class="back-btn" onclick="show(19)">← Back to EQ6</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ6 Solution — Sphere → 3 Spheres MCQ</span><span
+            class="sol-card-marks">3 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Radius ratio \(1:2:5 \Rightarrow\) vol ratio \(1:8:125\); total \(134\) parts.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Volume of largest \(=\dfrac{125}{134}\times268=125\times2=250\text{ cm}^3\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>Answer: D</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 3 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(19)">← Back to EQ6</button>
+    </div>
+
+    <!-- sol72 EQ7 -->
+    <div class="page" id="p72">
+      <button class="back-btn" onclick="show(20)">← Back to EQ7</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ7 Solution — Quiz 0</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(4\pi R^2=1764\pi \Rightarrow R=21\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{sphere}}=\tfrac{4}{3}\pi(21)^3=\boldsymbol{12348\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> TSA ratio \(16:25 \Rightarrow\) linear scale \(4:5\). Vol ratio \(64:125\); total
+                \(189\).<br>
+                \(V_{\text{larger}}=\dfrac{125}{189}\times12348\pi=\dfrac{24500\pi}{3}\).<br>
+                For larger cone (\(r=7k,h=4k\)): \(\tfrac{196\pi k^3}{3}=\dfrac{24500\pi}{3} \Rightarrow k=5\).<br>
+                \(r_{\text{large}}=35\text{ cm},\,h_{\text{large}}=20\text{ cm}\). Slant:
+                \(l=\sqrt{35^2+20^2}=5\sqrt{65}\) cm.</td>
+              <td>1M+1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>CSA of larger \(=\pi(35)(5\sqrt{65})=\boldsymbol{175\pi\sqrt{65}}\textbf{ cm}^2\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(20)">← Back to EQ7</button>
+    </div>
+
+    <!-- sol73 EQ8 -->
+    <div class="page" id="p73">
+      <button class="back-btn" onclick="show(21)">← Back to EQ8</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ8 Solution — Quiz 1</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(V_{\text{cyl}}=\pi(8)^2(7)=448\pi\). Height ratio \(1:3 \Rightarrow\) vol ratio \(1:27\); total
+                \(28\) parts.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{large}}=\dfrac{27}{28}\times448\pi=\boldsymbol{432\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Scale \(3:1\). \(r_{\text{large}}=12 \Rightarrow r_{\text{small}}=4\) cm.<br>
+                \(\tfrac{1}{3}\pi(144)h_{\text{large}}=432\pi \Rightarrow h_{\text{large}}=9\) cm, so
+                \(h_{\text{small}}=3\) cm.<br>
+                Slant of small cone: \(l=\sqrt{4^2+3^2}=5\) cm.<br>
+                TSA\(_{\text{small}}=\pi(4)(5)+\pi(4^2)=20\pi+16\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{36\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(21)">← Back to EQ8</button>
+    </div>
+
+    <!-- sol74 EQ9 -->
+    <div class="page" id="p74">
+      <button class="back-btn" onclick="show(22)">← Back to EQ9</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ9 Solution — Quiz 2/4</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(4\pi r^2=144\pi \Rightarrow r=6\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{sphere}}=\tfrac{4}{3}\pi(6)^3=\boldsymbol{288\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Full cylinder volume \(=\pi(256)(14)=3584\pi\).<br>
+                \(V_{\text{water}}=3584\pi-288\pi=3296\pi\). Depth \(d=3296\pi/(256\pi)=12.875\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Original depth \(=\boldsymbol{12.875}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Arc length \(=48\pi \Rightarrow r_{\text{base}}=24\) cm.<br>
+                \(\pi(24)l=720\pi \Rightarrow l=30\). Height: \(\sqrt{30^2-24^2}=18\) cm.<br>
+                \(V_{\text{cone}}=\tfrac{1}{3}\pi(576)(18)=3456\pi\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(3296\pi<3456\pi\). Water does <strong>not</strong> overflow.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(22)">← Back to EQ9</button>
+    </div>
+
+    <!-- sol75 EQ10 -->
+    <div class="page" id="p75">
+      <button class="back-btn" onclick="show(23)">← Back to EQ10</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ10 Solution — Quiz 3</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(r=\sqrt{70^2-56^2}=\sqrt{1764}=42\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> CSA \(=\pi(42)(70)=\boldsymbol{2940\pi}\textbf{ cm}^2\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Equal height parts (each 14 cm). Radii: \(10.5,21,31.5,42\). Slants:
+                \(17.5,35,52.5,70\).<br>
+                CSA\(_A=183.75\pi\),&ensp; CSA\(_B=551.25\pi\),&ensp; CSA\(_C=918.75\pi\),&ensp;
+                CSA\(_D=1286.25\pi\).<br>
+                \(B-A=367.5\pi\),&ensp; \(D-C=367.5\pi\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(B-A=D-C=367.5\pi\), the claim is <strong>correct</strong>. <strong>Agree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(23)">← Back to EQ10</button>
+    </div>
+
+    <!-- sol76 EQ11 -->
+    <div class="page" id="p76">
+      <button class="back-btn" onclick="show(24)">← Back to EQ11</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ11 Solution — Quiz 5</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>TSA ratio \(A:B=4:9 \Rightarrow\) linear scale \(2:3 \Rightarrow r_A=6\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_B=96\pi\times\dfrac{27}{8}=\boldsymbol{324\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_{\text{total}}=420\pi\). Each small cone: \(21\pi\).<br>
+                \(\tfrac{1}{3}\pi r_s^2(4)=21\pi \Rightarrow r_s=\tfrac{3\sqrt{7}}{2}\). For \(A\): \(h_A=8\), ratio
+                \(r_A/h_A=3/4\).<br>
+                Small cone ratio: \(\tfrac{3\sqrt{7}/2}{4}=\tfrac{3\sqrt{7}}{8}\neq\tfrac{3}{4}\) since
+                \(\sqrt{7}\neq2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(A\) and the smaller cone are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td>with justification</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(24)">← Back to EQ11</button>
+    </div>
+
+    <!-- sol77 EQ12 -->
+    <div class="page" id="p77">
+      <button class="back-btn" onclick="show(25)">← Back to EQ12</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ12 Solution — Quiz 6</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>CSA \(\propto h^2\).
+                \(\dfrac{\text{CSA}_2}{\text{CSA}_1}=\!\left(\dfrac{36}{24}\right)^2=\dfrac{9}{4}\).<br>
+                \(\tfrac{5}{4}\text{CSA}_1=1200\pi \Rightarrow \text{CSA}_1=960\pi\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Final CSA \(=960\pi+1200\pi=\boldsymbol{2160\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> From CSA\(_1=960\pi\): \(576k\sqrt{k^2+1}=960 \Rightarrow
+                k\sqrt{k^2+1}=5/3\).<br>
+                \(k^2(k^2+1)=25/9\Rightarrow k^2\approx1.24\).<br>
+                \(V_2=15552\pi k^2\approx19284\pi\approx60578\text{ cm}^3\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(60578>60000\), final volume exceeds \(60000\text{ cm}^3\). <strong>Disagree</strong> with
+                George.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(25)">← Back to EQ12</button>
+    </div>
+
+    <!-- sol78 EQ13 -->
+    <div class="page" id="p78">
+      <button class="back-btn" onclick="show(26)">← Back to EQ13</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ13 Solution — Quiz 7</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Heights: lower \(=36\), middle \(=24\), upper \(=12\) cm.<br>
+                From apex: middle top at \(h=12\), middle bottom at \(h=36\).<br>
+                Radii: \(r_1=5\text{ cm}\); \(r_2=15\text{ cm}\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>\(V(\text{apex to }h{=}12)=100\pi\);&ensp; \(V(\text{apex to }h{=}36)=2700\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{middle}}=2700\pi-100\pi=\boldsymbol{2600\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant of full cone: \(l=\sqrt{30^2+72^2}=78\) cm.<br>
+                Slant to \(h=12\): \(13\);&ensp; slant to \(h=36\): \(39\).<br>
+                CSA\(_{\text{middle}}=\pi(15)(39)-\pi(5)(13)=585\pi-65\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{520\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(26)">← Back to EQ13</button>
+    </div>
+
+    <!-- sol79 EQ14 -->
+    <div class="page" id="p79">
+      <button class="back-btn" onclick="show(27)">← Back to EQ14</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ14 Solution — Quiz 8</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(r/h=18/24=3/4\). At depth \(12\): \(r_w=9\) cm.</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)(i)</strong> Radius \(=\boldsymbol{9}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(a)(ii)</strong> Slant: \(l=\sqrt{18^2+24^2}=30\) cm.&ensp; Slant at depth 12: \(15\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>CSA\(_{\text{wet}}=\pi(9)(15)=\boldsymbol{135\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_{\text{water}}=\tfrac{1}{3}\pi(81)(12)=324\pi\);&ensp;
+                \(V_{\text{air}}=2592\pi-324\pi=2268\pi\).<br>
+                Inverted: \(\left(\dfrac{d}{24}\right)^3=\dfrac{2268}{2592}=\dfrac{7}{8} \Rightarrow d\approx22.95\) cm.
+              </td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>New water depth \(=24-22.95\approx\boldsymbol{1.1}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td>1 d.p.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(27)">← Back to EQ14</button>
+    </div>
+
+    <!-- sol80 EQ15 -->
+    <div class="page" id="p80">
+      <button class="back-btn" onclick="show(28)">← Back to EQ15</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ15 Solution — BHJS 23–24</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Total height of \(X=9\) cm. Scale \(Y/X=6/9=2/3\).<br>
+                \(V_Z=\tfrac{19}{27}V_X=114\pi \Rightarrow V_X=\dfrac{114\pi\times27}{19}\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_X=\boldsymbol{162\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>\(V_Y=48\pi\). \(\tfrac{1}{3}\pi r_Y^2(6)=48\pi \Rightarrow r_Y=2\sqrt{6}\) cm; \(r_X=3\sqrt{6}\)
+                cm.<br>
+                \(l_X=\sqrt{54+81}=3\sqrt{15}\) cm. TSA\(_X=27\pi\sqrt{10}+18\pi\approx103.4\pi\approx324.8\text{
+                cm}^2\).<br>
+                \(0.04\text{ m}^2=400\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(324.8<400\), TSA \(<0.04\text{ m}^2\). <strong>Yes, it is smaller.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(28)">← Back to EQ15</button>
+    </div>
+
+    <!-- sol81 EQ16 -->
+    <div class="page" id="p81">
+      <button class="back-btn" onclick="show(29)">← Back to EQ16</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ16 Solution — Quiz 10</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(Y\) height \(=40\), scale \(=5/6\), base side of \(Y=60\) cm.<br>
+                \(V_{\text{full}}=82944\text{ cm}^3\);&ensp; \(V_Y=48000\text{ cm}^3\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_X=82944-48000=\boldsymbol{34944}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant of \(X\) face \(=10\) cm.<br>
+                TSA\(_X=72^2+60^2+4\times\tfrac{1}{2}(72+60)(10)=11424\text{ cm}^2\).<br>
+                If \(X\sim Z\) scale \(=1/2\): expected TSA\(_Z=11424/4=2856\text{ cm}^2\neq3000\text{ cm}^2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA does not match. \(X\) and \(Z\) are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(29)">← Back to EQ16</button>
+    </div>
+
+    <!-- sol82 EQ17 -->
+    <div class="page" id="p82">
+      <button class="back-btn" onclick="show(30)">← Back to EQ17</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ17 Solution — YWGS 20–21</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Small cone height \(=9\) cm. Scale \(=9/12=3/4\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Vol ratio small : full \(=(3/4)^3=\boldsymbol{27:64}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(i)</strong> \(r_{\text{small}}=18 \Rightarrow r_{\text{full}}=24\) cm.<br>
+                \(V_{\text{full}}=2304\pi\);&ensp; \(V_{\text{small}}=972\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_{\text{frustum}}=2304\pi-972\pi=\boldsymbol{1332\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> \(V_{\text{hemi}}=\tfrac{2}{3}\pi(24)^3=9216\pi\). Since
+                \(10000\pi>9216\pi\), water enters the cone.<br>
+                Water in cone \(=784\pi\). In cone (base down, apex up, height 12): at height \(d\) from base,<br>
+                \(\tfrac{4}{3}\pi(12-d)^3=2304\pi-784\pi=1520\pi \Rightarrow (12-d)^3=1140 \Rightarrow 12-d\approx10.47
+                \Rightarrow d\approx1.53\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Total depth from base of hemisphere \(\approx24+1.53\approx\boldsymbol{25.5}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(30)">← Back to EQ17</button>
+    </div>
+
+    <!-- sol83 EQ18 -->
+    <div class="page" id="p83">
+      <button class="back-btn" onclick="show(31)">← Back to EQ18</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">EQ18 Solution — SPCC 23–24</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Heights ratio \(1:2:3\); upper cone height \(=H/6\), \(r_1=4\) cm; at \(H/2\): \(r_2=12\) cm.<br>
+                \(V_{\text{middle}}=24\pi H-\tfrac{8\pi H}{9}=\tfrac{208\pi H}{9}=2080\pi \Rightarrow H=90\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> Height of \(X=\boldsymbol{90}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(i)</strong> \(\pi r_Y^2(90)=2080\pi \Rightarrow r_Y=\tfrac{4\sqrt{13}}{3}\) cm.<br>
+                CSA\(_Y=2\pi\cdot\tfrac{4\sqrt{13}}{3}\cdot90=240\pi\sqrt{13}\) cm².</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>CSA of \(Y=\boldsymbol{240\sqrt{13}\,\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> \(V_Z=17280\pi-2080\pi=15200\pi\). Scale \(k^3=15200/2080=95/13\Rightarrow
+                k^2\approx3.77\).<br>
+                CSA\(_Z\approx240\sqrt{13}\,\pi\times3.77\approx\boldsymbol{3260\pi}\textbf{ cm}^2\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(31)">← Back to EQ18</button>
+    </div>
+
+    <!-- sol84 CQ1 -->
+    <div class="page" id="p84">
+      <button class="back-btn" onclick="show(32)">← Back to CQ1</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ1 Solution — Sphere Inscribed in Cone</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> Slant \(l=13\). Lateral line: \(12x+5y=60\). Centre at \((0,\rho)\):<br>
+                \(\dfrac{|5\rho-60|}{13}=\rho \Rightarrow 60-5\rho=13\rho \Rightarrow 18\rho=60\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Radius \(\rho=\boldsymbol{\dfrac{10}{3}}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)</strong>
+                \(V_{\text{sphere}}=\tfrac{4}{3}\pi\!\left(\tfrac{10}{3}\right)^3=\boldsymbol{\dfrac{4000\pi}{81}}\textbf{
+                cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(V_{\text{cone}}=100\pi\). Half \(=50\pi\).
+                \(\dfrac{4000\pi}{81}\approx49.38\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Since \(\tfrac{4000}{81}<50\), sphere volume \(<\tfrac{1}{2}V_{\text{cone}}\). <strong>
+                  Disagree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(32)">← Back to CQ1</button>
+    </div>
+
+    <!-- sol85 CQ2 -->
+    <div class="page" id="p85">
+      <button class="back-btn" onclick="show(33)">← Back to CQ2</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ2 Solution — Two Similar Cones</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Linear scale \(A:B=1:2 \Rightarrow\) TSA ratio \(=1:4\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> TSA of \(A=576\pi/4=\boldsymbol{144\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(\pi R_B(20+R_B)=576\pi \Rightarrow R_B^2+20R_B-576=0 \Rightarrow R_B=16\)
+                cm.<br>
+                \(h_B=\sqrt{20^2-16^2}=12\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(R_B=\boldsymbol{16}\textbf{ cm},\quad h_B=\boldsymbol{12}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Scale \(1:2\): \(R_A=8,\,h_A=6\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_A=\tfrac{1}{3}\pi(64)(6)=\boldsymbol{128\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(33)">← Back to CQ2</button>
+    </div>
+
+    <!-- sol86 CQ3 -->
+    <div class="page" id="p86">
+      <button class="back-btn" onclick="show(34)">← Back to CQ3</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ3 Solution — Cone Equal-Height Parts</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(V_A=\tfrac{128\pi}{3}\);&ensp; \(V_{A+B}=\tfrac{1024\pi}{3}\Rightarrow
+                V_B=\tfrac{896\pi}{3}\);&ensp; \(V_C=\tfrac{2432\pi}{3}\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_A:V_B:V_C=128:896:2432=1:7:19\quad\blacksquare\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)</strong> \(V_B=\boldsymbol{\dfrac{896\pi}{3}}\textbf{ cm}^3\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong>
+                \(\tfrac{1}{3}(V_A+V_C)=\dfrac{1}{3}\times\dfrac{2560\pi}{3}=\dfrac{2560\pi}{9}\).
+                \(V_B=\dfrac{896\pi}{3}=\dfrac{2688\pi}{9}>\dfrac{2560\pi}{9}\).< /td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_B>\tfrac{1}{3}(V_A+V_C)\). <strong>True. Agree.</strong>.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(34)">← Back to CQ3</button>
+    </div>
+
+    <!-- sol87 CQ4 -->
+    <div class="page" id="p87">
+      <button class="back-btn" onclick="show(35)">← Back to CQ4</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ4 Solution — Cylinder + Sphere</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(V_{\text{each sphere}}=\tfrac{4}{3}\pi(4)^3=\tfrac{256\pi}{3}\text{ cm}^3\).
+                \(V_{9\,\text{spheres}}=9\times\dfrac{256\pi}{3}=768\pi\text{ cm}^3\).
+                Rise \(=\dfrac{768\pi}{100\pi}=7.68\) cm.
+                1M
+                Rise \(=\boldsymbol{7.68}\textbf{ cm}\)
+                1A
+                (b)
+                New level \(=12+7.68=19.68\text{ cm}<20\text{ cm}\). 1M Water does <strong>not</strong> overflow.
+                  1A
+                  (c)
+                  \(\dfrac{1}{3}\pi(4^2)h=\dfrac{256\pi}{3} \Rightarrow \dfrac{16h}{3}=\dfrac{256}{3} \Rightarrow h=16\)
+                  1M
+                  \(h=\boldsymbol{16}\textbf{ cm}\)
+                  1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(35)">← Back to CQ4</button>
+    </div>
+
+    <!-- sol88 CQ5 -->
+    <div class="page" id="p88">
+      <button class="back-btn" onclick="show(36)">← Back to CQ5</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ5 Solution — Hemisphere + Cylinder Solid</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> Cylinder height \(=5\) cm. \(V=\pi(9)(5)+\tfrac{2}{3}\pi(27)=45\pi+18\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{63\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(\tfrac{1}{3}\pi(9)h=63\pi \Rightarrow 3h=63\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(h=\boldsymbol{21}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> TSA \(=9\pi+2\pi(3)(5)+18\pi=9\pi+30\pi+18\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{57\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(36)">← Back to CQ5</button>
+    </div>
+
+    <!-- sol89 CQ6 -->
+    <div class="page" id="p89">
+      <button class="back-btn" onclick="show(37)">← Back to CQ6</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ6 Solution — Cylinder → Spheres</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(V_{\text{cyl}}=1152\pi\);&ensp; \(V_{\text{sphere}}=36\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(n=1152\pi\div36\pi=\boldsymbol{32}\textbf{ spheres}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(\pi r^2(8)=1152\pi \Rightarrow r^2=144\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(r=\boldsymbol{12}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Original \(r:h=6:32=3:16\). New \(r:h=12:8=3:2\). Ratios differ.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>The cylinders are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(37)">← Back to CQ6</button>
+    </div>
+
+    <!-- sol90 CQ7 -->
+    <div class="page" id="p90">
+      <button class="back-btn" onclick="show(38)">← Back to CQ7</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ7 Solution — Cone → 3 Similar Cylinders</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(V_{\text{cone}}=108\pi\). Similar cylinders, radii ratio \(1:2:3 \Rightarrow\) vol ratio \(1:8:27\);
+                total \(36\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_Y=\tfrac{8}{36}\times108\pi=\boldsymbol{24\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(r:h=1:3\). \(3\pi t^3=24\pi \Rightarrow t^3=8 \Rightarrow t=2\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(r_Y=\boldsymbol{2}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Scale \(Y:Z=2:3\), so \(r_Z=3,\,h_Z=9\) cm.
+                TSA\(_Z=2\pi(9)+2\pi(3)(9)=18\pi+54\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{72\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(38)">← Back to CQ7</button>
+    </div>
+
+    <!-- sol91 CQ8 -->
+    <div class="page" id="p91">
+      <button class="back-btn" onclick="show(39)">← Back to CQ8</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ8 Solution — Similar Pyramids</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Linear scale \(P_1:P_2=10:15=2:3\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(h_{P_2}=12\times\tfrac{3}{2}=\boldsymbol{18}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)</strong> \(V_{P_1}:V_{P_2}=2^3:3^3=\boldsymbol{8:27}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Apothem of \(P_1=5\). Slant face: \(\sqrt{5^2+12^2}=13\).
+                TSA\(_{P_1}=100+260=360\text{ cm}^2\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA\(_{P_2}=360\times\tfrac{9}{4}=\boldsymbol{810}\textbf{ cm}^2\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(39)">← Back to CQ8</button>
+    </div>
+
+    <!-- sol92 CQ9 -->
+    <div class="page" id="p92">
+      <button class="back-btn" onclick="show(40)">← Back to CQ9</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ9 Solution — Frustum Similarity</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Cut at 6 above base = 9 from apex (total \(h=15\)). Scale \(C_2/C_1=9/15=3/5\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(r_{C_2}=20\times\tfrac{3}{5}=\boldsymbol{12}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_{F_1}=\tfrac{1}{3}\pi(400)(15)-\tfrac{1}{3}\pi(144)(9)=2000\pi-432\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{1568\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(C_3\): cut at 2.4 above base = 3.6 from apex. Scale \(=0.6\). Top radius
+                \(=4.8\) cm.<br>
+                \(F_1\): \((R=20,r=12,h=6)\). \(F_2\): \((R=8,r=4.8,h=2.4)\). Ratios: all \(5:2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>All corresponding dimensions in ratio \(5:2\). \(F_1\) and \(F_2\) are <strong>similar</strong>.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(40)">← Back to CQ9</button>
+    </div>
+
+    <!-- sol93 CQ10 -->
+    <div class="page" id="p93">
+      <button class="back-btn" onclick="show(41)">← Back to CQ10</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ10 Solution — Sphere vs Cone TSA</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(V_{\text{sphere}}=\tfrac{4}{3}\pi r^3\).&ensp;
+                \(V_{\text{cone}}=\tfrac{1}{3}\pi r^2(4r)=\tfrac{4\pi r^3}{3}\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Both equal \(\dfrac{4\pi r^3}{3}\). \(\blacksquare\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant: \(l=r\sqrt{17}\). TSA\(_{\text{cone}}=\pi r^2(1+\sqrt{17})\);&ensp;
+                TSA\(_{\text{sphere}}=4\pi r^2\).<br>
+                Need \(1+\sqrt{17}>4\), i.e., \(\sqrt{17}>3\), i.e., \(17>9\). True. \(\blacksquare\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>TSA\(_{\text{cone}}>\)TSA\(_{\text{sphere}}\). \(\blacksquare\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(r=3\): TSA\(_{\text{sphere}}=36\pi\);&ensp;
+                TSA\(_{\text{cone}}=9\pi(1+\sqrt{17})\approx46.1\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(46.1\pi>36\pi\). Confirmed. \(\blacksquare\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(41)">← Back to CQ10</button>
+    </div>
+
+    <!-- sol94 CQ11 -->
+    <div class="page" id="p94">
+      <button class="back-btn" onclick="show(42)">← Back to CQ11</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ11 Solution — Cylinder → 2 Similar Cones</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(V_{\text{cyl}}=108\pi\). Height ratio \(1:2 \Rightarrow\) vol ratio \(1:8\); total \(9\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{large}}=\tfrac{8}{9}\times108\pi=\boldsymbol{96\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(r:h=3:4\), let \(r_s=3k,h_s=4k\). \(12\pi k^3=12\pi \Rightarrow k=1\).<br>
+                Small: \(r=3,h=4\). Large: \(r=6,h=8\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Small: \(\boldsymbol{r=3,\,h=4}\) cm; Large: \(\boldsymbol{r=6,\,h=8}\) cm.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Slant of large: \(l=\sqrt{36+64}=10\) cm.
+                TSA\(_{\text{large}}=\pi(6)(10)+\pi(36)=60\pi+36\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{96\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(42)">← Back to CQ11</button>
+    </div>
+
+    <!-- sol95 CQ12 -->
+    <div class="page" id="p95">
+      <button class="back-btn" onclick="show(43)">← Back to CQ12</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ12 Solution — Closed Cone Inverted</span><span
+            class="sol-card-marks">6 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(r/h=9/12=3/4\). At depth \(6\): \(r_w=4.5\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_{\text{water}}=\tfrac{1}{3}\pi(20.25)(6)=\boldsymbol{40.5\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_{\text{cone}}=324\pi\);&ensp; \(V_{\text{air}}=283.5\pi\).<br>
+                Inverted: \(\left(\dfrac{d}{12}\right)^3=\dfrac{7}{8} \Rightarrow d\approx11.48\) cm.</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>New water depth \(=12-11.48\approx\boldsymbol{0.5}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td>1 d.p.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 6 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(43)">← Back to CQ12</button>
+    </div>
+
+    <!-- sol96 CQ13 -->
+    <div class="page" id="p96">
+      <button class="back-btn" onclick="show(44)">← Back to CQ13</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ13 Solution — Similar Cylinders Check</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(C_1\): \(r:h=4:3\).&ensp; \(C_2\): \(r:h=6:9=2:3\). Since \(4:3\neq2:3\),</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(C_1\) and \(C_2\) are <strong>not</strong> similar.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)</strong> \(V_{C_1}=\boldsymbol{48\pi}\textbf{ cm}^3\);&ensp;
+                \(V_{C_2}=\boldsymbol{324\pi}\textbf{ cm}^3\).</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Total \(V=372\pi\). \(\tfrac{1}{3}\pi(36)h=372\pi \Rightarrow 12h=372\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(h=\boldsymbol{31}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(44)">← Back to CQ13</button>
+    </div>
+
+    <!-- sol97 CQ14 -->
+    <div class="page" id="p97">
+      <button class="back-btn" onclick="show(45)">← Back to CQ14</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ14 Solution — Cone 4 Equal Volumes</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(\left(\dfrac{h_1}{H}\right)^3 V_{\text{total}}=\tfrac{1}{4}V_{\text{total}}
+                \Rightarrow \dfrac{h_1}{H}=\dfrac{1}{\sqrt[3]{4}}\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(\Rightarrow h_1=\dfrac{H}{\sqrt[3]{4}}\quad\blacksquare\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(i)</strong> \(V_{\text{total}}=\tfrac{1}{3}\pi(36)(24)=288\pi\). Each part \(=72\pi\).
+              </td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_B=\boldsymbol{72\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)(ii)</strong> All four parts equal \(72\pi\), so \(V_D=72\pi=V_A\). Ratio \(=1\neq4\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_D=V_A\), not \(4V_A\). <strong>Disagree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(45)">← Back to CQ14</button>
+    </div>
+
+    <!-- sol98 CQ15 -->
+    <div class="page" id="p98">
+      <button class="back-btn" onclick="show(46)">← Back to CQ15</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ15 Solution — Hemisphere Vessel</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> \(V_{\text{cyl}}=360\pi\);&ensp; \(V_{\text{hemi}}=144\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>Volume of water \(=360\pi-144\pi=\boldsymbol{216\pi}\textbf{ cm}^3\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Inverted cone \(r/h=2/5\). At depth \(d\):<br>
+                \(\dfrac{4\pi d^3}{75}=216\pi \Rightarrow d^3=4050\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(d=\sqrt[3]{4050}\approx\boldsymbol{16.0}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td>1 d.p.</td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(46)">← Back to CQ15</button>
+    </div>
+
+    <!-- sol99 CQ16 -->
+    <div class="page" id="p99">
+      <button class="back-btn" onclick="show(47)">← Back to CQ16</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ16 Solution — Frustum Dimensions</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>Cut at 8 above base = 12 from apex (total \(h=20\)). Scale \(=3/5\). Top radius of \(F=9\) cm.<br>
+                \(V_F=1500\pi-324\pi\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_F=\boldsymbol{1176\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> Slant full \(=25\). Slant to \(h=12\): \(15\). Slant of \(F\): \(10\).<br>
+                CSA\(_F=\pi(15)(25)-\pi(9)(15)=375\pi-135\pi\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{240\pi}\textbf{ cm}^2\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(G\): cone \(r=6,h=8\), cut at 3.2 above base. Top radius \(=3.6\) cm, height
+                \(=3.2\) cm.<br>
+                Ratios: \(15:6=5:2\), \(9:3.6=5:2\), \(8:3.2=5:2\). All equal.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(F\) and \(G\) are <strong>similar</strong>.</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(47)">← Back to CQ16</button>
+    </div>
+
+    <!-- sol100 CQ17 -->
+    <div class="page" id="p100">
+      <button class="back-btn" onclick="show(48)">← Back to CQ17</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ17 Solution — Inscribed Cylinder in Cone</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> At height \(h_c\): cone radius \(=R\!\left(1-\dfrac{h_c}{H}\right)=r \Rightarrow
+                h_c=H\left(1-\dfrac{r}{R}\right)\quad\blacksquare\)</td>
+              <td>1M+1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> From (a): height of cylinder \(=8\!\left(1-\dfrac{r}{6}\right)\).
+                \(V=\pi r^2\cdot 8\!\left(1-\dfrac{r}{6}\right)\).
+                Let \(t=\dfrac{r}{6}\) \((0&lt;t&lt;1)\), so \(V=288\pi t^2(1-t)\).
+                Note: \(t^2(1-t)=4\cdot\dfrac{t}{2}\cdot\dfrac{t}{2}\cdot(1-t)\),
+                and \(\dfrac{t}{2}+\dfrac{t}{2}+(1-t)=1\) (constant sum).
+                By AM-GM: \(\dfrac{t}{2}\cdot\dfrac{t}{2}\cdot(1-t)\leq\left(\dfrac{1}{3}\right)^{\!3}=\dfrac{1}{27}\),
+                so \(t^2(1-t)\leq\dfrac{4}{27}\).
+                Equality when \(\dfrac{t}{2}=1-t \Rightarrow t=\dfrac{2}{3} \Rightarrow r=4\) cm.
+                1M+1M
+                Optimal radius \(r=\boldsymbol{4}\textbf{ cm}\)
+                1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(h_c=8\!\left(1-\tfrac{4}{6}\right)=\tfrac{8}{3}\) cm.</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(V_{\max}=\pi(16)\!\left(\tfrac{8}{3}\right)=\boldsymbol{\dfrac{128\pi}{3}}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(48)">← Back to CQ17</button>
+    </div>
+
+    <!-- sol101 CQ18 -->
+    <div class="page" id="p101">
+      <button class="back-btn" onclick="show(49)">← Back to CQ18</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ18 Solution — Cone into Sphere + Small
+            Cone</span><span class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td>\(V_{\text{original}}=768\pi\). Scale \(=1/2\); vol ratio \(=1/8\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(a)</strong> \(V_Q=768\pi/8=\boldsymbol{96\pi}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> \(V_P=672\pi\). \(\tfrac{4}{3}\pi r_P^3=672\pi \Rightarrow r_P^3=504\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(r_P=\sqrt[3]{504}\approx\boldsymbol{7.96}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> SA\(_P=4\pi(504)^{2/3}\approx253.4\pi\).
+                \(Q\): \(r_Q=6,\,h_Q=8,\,l_Q=10\). TSA\(_Q=\pi(6)(10)+\pi(36)=96\pi\).
+                \(3\times\text{TSA}_Q=288\pi\).
+                1M
+                \(253.4\pi&lt;288\pi\). SA of \(P\) &lt; \(3\times\) TSA of \(Q\).
+                <strong>Disagree.</strong>
+                1A
+              </td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(49)">← Back to CQ18</button>
+    </div>
+
+    <!-- sol102 CQ19 -->
+    <div class="page" id="p102">
+      <button class="back-btn" onclick="show(50)">← Back to CQ19</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ19 Solution — Cone Inscribed in Sphere</span><span
+            class="sol-card-marks">7 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> Base circle at height \(y=13-18=-5\) from centre.
+                \(r=\sqrt{13^2-5^2}=\sqrt{144}\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(r=\boldsymbol{12}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td><strong>(b)</strong> \(V_{\text{cone}}=\tfrac{1}{3}\pi(144)(18)=\boldsymbol{864\pi}\textbf{ cm}^3\)
+              </td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> \(n=864\pi\div\tfrac{4\pi}{3}=864\times\tfrac{3}{4}\)</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(n=\boldsymbol{648}\textbf{ small spheres}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(d)</strong> Slant: \(l=\sqrt{144+324}=6\sqrt{13}\).
+                CSA\(_{\text{cone}}=72\pi\sqrt{13}\approx259.2\pi\).<br>
+                \(\tfrac{1}{3}\times4\pi(13)^2=\tfrac{676\pi}{3}\approx225.3\pi\).</td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(259.2\pi>225.3\pi\). CSA of cone \(>\tfrac{1}{3}\) sphere SA. <strong>Agree.</strong></td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 7 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(50)">← Back to CQ19</button>
+    </div>
+
+    <!-- sol103 CQ20 -->
+    <div class="page" id="p103">
+      <button class="back-btn" onclick="show(51)">← Back to CQ20</button>
+      <div class="sol-card">
+        <div class="sol-card-header"><span class="sol-card-title">CQ20 Solution — Pyramid Water Level</span><span
+            class="sol-card-marks">8 marks</span></div>
+        <div class="sol-inner">
+          <table class="sol-table">
+            <thead>
+              <tr>
+                <td class="col-sol">Working</td>
+                <td class="col-mk">Mark</td>
+                <td class="col-rem">Remark</td>
+              </tr>
+            </thead>
+            <tr>
+              <td><strong>(a)</strong> At depth 9: scale \(=1/2\), side \(=12\) cm.<br>
+                \(V_{\text{water}}=\!\left(\tfrac{1}{2}\right)^3\!\times\tfrac{1}{3}(24^2)(18)=\tfrac{1}{8}\times3456\)
+              </td>
+              <td>1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(=\boldsymbol{432}\textbf{ cm}^3\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>(b)</strong> New total \(=648\text{ cm}^3\). \(\dfrac{16d_2^3}{27}=648 \Rightarrow
+                d_2^3=1093.5\)</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(d_2=\sqrt[3]{1093.5}\approx\boldsymbol{10.3}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td>1 d.p.</td>
+            </tr>
+            <tr>
+              <td><strong>(c)</strong> Similar cylinders: \(h_2/h_1=r_2/r_1=2\).</td>
+              <td>1M+1M</td>
+              <td></td>
+            </tr>
+            <tr class="ans-row">
+              <td>\(h_2=2\times4=\boldsymbol{8}\textbf{ cm}\)</td>
+              <td>1A</td>
+              <td></td>
+            </tr>
+          </table>
+          <div class="mark-total">Total: 8 marks</div>
+        </div>
+      </div>
+      <button class="back-btn" onclick="show(51)">← Back to CQ20</button>
+    </div>
+
+  </div><!-- end #main -->
+
+  <script>
+    var current = 0;
+    function show(n) {
+      var pages = document.querySelectorAll('.page');
+      var btns = document.querySelectorAll('.nav-btn');
+      pages.forEach(function (p) { p.classList.remove('active'); });
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      var target = document.getElementById('p' + n);
+      if (target) {
+        target.classList.add('active');
+        if (n < btns.length) btns[n].classList.add('active');
+        window.scrollTo(0, 0);
+      }
+      current = n;
+      if (window.renderMathInElement) {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ]
+        });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ]
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
